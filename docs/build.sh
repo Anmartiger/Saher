@@ -3,6 +3,7 @@
 cd "$(dirname "$0")" || exit 1
 [ $# -eq 0 ] && set -- technical-description.*.html data-source.*.html readme-art.html
 for f in "$@"; do
+  f=$(basename "$f")  # accept docs/x.html or x.html
   [ -f "$f" ] || continue
   if [ "$f" = readme-art.html ]; then  # README images: part name and height in CSS px (measured once)
     for ph in banner:211 arch:301 levels:277; do

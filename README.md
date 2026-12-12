@@ -50,7 +50,8 @@ python saher.py             # prints the dashboard address
    The phone must be on the same WiFi as the computer so the notification buttons can reach it.
 
 ## 5 · Try this first (2 minutes)
-In a second terminal:
+With the ESP32 connected, its readings arrive on their own. To try Saher without the hardware, send test readings
+from a second terminal:
 ```bash
 python replay.py sudden     # CO climbs, then jumps +75 ppm in 15 s -> CRITICAL
 ```
@@ -82,8 +83,9 @@ Let the MQ-7 warm up for 20 minutes in clean air, then run `python saher.py cali
 `python test_saher.py` checks the thresholds, the approval gate and the close rules.
 
 ## 8 · Data
-Readings from `replay.py` are **synthetic** and tagged `source=synthetic`. The home profile (`home.json`) is synthetic.
-Real readings come only from our own test sensor. No personal data is used. The full statement is in
+The main data is **live readings from our own sensor** (ESP32 + MQ-7 + DHT11), tagged `source=esp32`. Readings from
+`replay.py` are a synthetic backup for when the sensor isn't connected, and are tagged `source=synthetic`. The home
+profile (`home.json`) is made up. No personal data is used. The full statement is in
 [docs/data-source.en.pdf](docs/data-source.en.pdf).
 
 ## 9 · Documents
