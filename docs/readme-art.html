@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- Source of the README images. build.sh screenshots each part: readme-art.html?banner / ?arch / ?levels -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 900px; font-size: 10.5pt; background: #fff; }
+  .part:not(.on) { display: none; }
+  .wrap { padding: 14px 22px; }
+  .cover { padding: 26px 30px 22px; }
+  .cover h1 { font-size: 34pt; }
+  .cover .logo { width: 104px; height: 104px; }
+  .cover .desc { font-size: 10.5pt; color: #DCE2F2; margin-top: 3px; max-width: 560px; }
+  .gauge .rng { font-size: 8.8pt; } .gauge .do { font-size: 9.4pt; }
+  .steps div { font-size: 9pt; } .steps b { font-size: 9.6pt; }
+  h3 { font-size: 11pt; margin: 4px 0 6px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="cres"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="22" r="21" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <circle cx="29" cy="33" r="26" fill="#F5E6C8" mask="url(#cres)"/>
+      <path d="M41 22 C47 29 51 33 51 39 A10 10 0 0 1 31 39 C31 33 35 29 41 22 Z" fill="#EF8A2B"/>
+      <path d="M41 31 C44 35 46 37 46 40 A5 5 0 0 1 36 40 C36 37 38 35 41 31 Z" fill="#FFD08A"/>
+      <path d="M49 13 A11 11 0 0 1 55 21" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M52 6 A18 18 0 0 1 62 20" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5A6482"/></marker>
+    <marker id="ahE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#EF8A2B"/></marker>
+  </defs>
+</svg>
+
+<header class="cover part" id="banner">
+  <div class="stars"><i style="top:18px;right:300px"></i><i style="top:60px;right:360px"></i><i style="top:34px;right:430px"></i><i style="top:92px;right:330px"></i><i style="top:14px;right:520px"></i><i style="top:76px;right:560px"></i></div>
+  <div class="txt">
+    <div class="comp">RoboCraft 2.0.0 AI Agents &amp; Automation Competition · Phase 2: Working Prototype</div>
+    <h1>Saher<span class="lat">ساهر</span></h1>
+    <div class="tagline">يسهر عليك وانت نايم · It stays up while you sleep</div>
+    <div class="desc">An AI agent that watches a home's air all night, wakes the family when carbon monoxide builds up, and lets a human decide before civil defense is called.</div>
+    <div class="meta"><span>Team <b>Obsibyte</b></span><span>Track <b>Emergency &amp; Crisis Management</b></span></div>
+  </div>
+  <svg class="logo"><use href="#mark"/></svg>
+</header>
+
+<div class="part wrap" id="arch">
+<!-- ponytail: copy of the diagram in technical-description.en.html; edit both if the architecture changes -->
+<svg class="arch" viewBox="0 0 680 228" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="22" width="152" height="196" rx="10" fill="#EEF1F7" stroke="#9FB0CC"/>
+  <text x="84" y="44" text-anchor="middle" class="t1" fill="#0F1733">Bedroom</text>
+  <g class="t2" text-anchor="middle" fill="#1F2740">
+    <rect x="20" y="56" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="71">MQ-7 carbon monoxide</text>
+    <rect x="20" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="98">DHT11 temp &amp; humidity</text>
+    <rect x="20" y="110" width="128" height="22" rx="5" fill="#1C2750"/><text x="84" y="125" fill="#fff">ESP32 controller</text>
+    <text x="84" y="148" class="t3" fill="#5A6482">Power: 5 V adapter + module</text>
+    <rect x="20" y="184" width="128" height="24" rx="5" fill="#FFF3E8" stroke="#EF8A2B"/><text x="84" y="200">Buzzer + local alarm</text>
+  </g>
+  <line x1="150" y1="121" x2="232" y2="96" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="196" y="124" text-anchor="middle" class="t3" fill="#5A6482">HTTP readings</text>
+  <line x1="232" y1="186" x2="152" y2="196" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="197" y="182" text-anchor="middle" class="t3" fill="#5A6482">buzzer command</text>
+  <rect x="234" y="22" width="176" height="196" rx="12" fill="#0F1733"/>
+  <use href="#mark" x="368" y="28" width="30" height="30"/>
+  <text x="300" y="48" text-anchor="middle" class="t1" fill="#fff">Saher's brain</text>
+  <rect x="248" y="66" width="148" height="62" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
+  <text x="322" y="90" text-anchor="middle" class="t2" fill="#fff" font-weight="700">Rules engine</text>
+  <text x="322" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">thresholds, rate of rise, fire check</text>
+  <text x="322" y="121" text-anchor="middle" class="t3" fill="#AEB8D6">fixed: the LLM never changes them</text>
+  <rect x="248" y="140" width="148" height="66" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
+  <text x="322" y="160" text-anchor="middle" class="t2" fill="#fff" font-weight="700">Agent · Claude Haiku 5.5</text>
+  <text x="322" y="178" text-anchor="middle" class="t3" fill="#AEB8D6">splits the goal, calls the tools</text>
+  <text x="322" y="193" text-anchor="middle" class="t3" fill="#AEB8D6">+ fallback without the LLM</text>
+  <g class="t2" text-anchor="middle">
+    <rect x="428" y="22" width="104" height="44" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="480" y="40" fill="#0F1733" font-weight="700">Open-Meteo</text><text x="480" y="57" class="t3" fill="#5A6482">tonight's forecast</text>
+    <rect x="428" y="78" width="104" height="44" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="480" y="96" fill="#0F1733" font-weight="700">SQLite</text><text x="480" y="113" class="t3" fill="#5A6482">log and reports</text>
+    <rect x="428" y="150" width="104" height="56" rx="8" fill="#FFF3E8" stroke="#EF8A2B"/><text x="480" y="170" fill="#0F1733" font-weight="700">ntfy</text><text x="480" y="186" class="t3" fill="#5A6482">push with buttons</text><text x="480" y="199" class="t3" fill="#5A6482">+ dashboard</text>
+  </g>
+  <line x1="412" y1="44" x2="426" y2="44" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="412" y1="100" x2="426" y2="100" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="412" y1="178" x2="426" y2="178" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <g class="t2" text-anchor="middle">
+    <rect x="560" y="22" width="112" height="36" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="616" y="44" fill="#0F1733" font-weight="700">Household</text>
+    <rect x="560" y="70" width="112" height="36" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="616" y="92" fill="#0F1733" font-weight="700">Emergency contact</text>
+    <rect x="570" y="124" width="92" height="28" rx="14" fill="#EF8A2B"/><text x="616" y="142" fill="#fff" font-weight="700">Human approval</text>
+    <rect x="560" y="172" width="112" height="40" rx="8" fill="#C8372D"/><text x="616" y="190" fill="#fff" font-weight="700">Civil defense</text><text x="616" y="204" class="t3" fill="#FBE3E0">report + 911 call button</text>
+  </g>
+  <line x1="534" y1="166" x2="558" y2="46" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="534" y1="174" x2="558" y2="94" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="616" y1="107" x2="616" y2="122" stroke="#EF8A2B" stroke-width="1.8" marker-end="url(#ahE)"/>
+  <line x1="616" y1="153" x2="616" y2="170" stroke="#EF8A2B" stroke-width="1.8" marker-end="url(#ahE)"/>
+</svg>
+</div>
+
+<div class="part wrap" id="levels">
+  <h3>Danger levels: set by fixed rules, never by the LLM</h3>
+  <div class="gauge">
+    <div><div class="bar" style="background:var(--green)"></div><div class="lv">NORMAL</div><div class="rng">below 35 ppm</div><div class="do">Silent monitoring and logging</div></div>
+    <div><div class="bar" style="background:var(--amber)"></div><div class="lv">WARNING</div><div class="rng">35–70 ppm, or +15 in 10 min</div><div class="do">Message the family: ventilate, turn off the heater</div></div>
+    <div><div class="bar" style="background:var(--ember)"></div><div class="lv">DANGER</div><div class="rng">70–150 ppm</div><div class="do">Buzzer sounds; then the emergency contact if nobody answers</div></div>
+    <div><div class="bar" style="background:var(--red)"></div><div class="lv">CRITICAL</div><div class="rng">above 150, or +50 in 1 min, or +8 °C in 2 min with CO (fire)</div><div class="do">All of the above at once, and a request for human approval</div></div>
+  </div>
+  <h3 style="margin-top:12px">What the agent does, step by step</h3>
+  <div class="steps">
+    <div><b>1 · Alert the family</b>ntfy message with an «I'm safe» button</div>
+    <div style="--c:var(--green)"><b>2 · Buzzer</b>Automatic at DANGER, or the agent sounds it if nobody answers</div>
+    <div style="--c:var(--green)"><b>3 · Emergency contact</b>After 120 s with no «I'm safe»</div>
+    <div class="human" style="--c:var(--ember)"><b>4 · A human decides</b>«🚒 Report to civil defense» or «👍 Under control»</div>
+    <div style="--c:var(--red)"><b>5 · Report and 911</b>Saved and sent with a 911 call button</div>
+  </div>
+</div>
+
+<script>document.getElementById(location.search.slice(1) || "banner").classList.add("on");</script>
+</body>
+</html>
