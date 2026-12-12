@@ -50,3 +50,7 @@ printed `MQ7_R0` in `.env`.
 ## Data
 Readings from `replay.py` are **synthetic** and tagged `source=synthetic`. The home profile (`home.json`) is
 synthetic. Real readings come only from our own test sensor. No personal data is used.
+
+## Documents
+Technical description: [English](docs/technical-description.en.md) · [العربية](docs/technical-description.ar.md).
+Data source statement: [English](docs/data-source.en.md) · [العربية](docs/data-source.ar.md). PDF copies are in `docs/`.
