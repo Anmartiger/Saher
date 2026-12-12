@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <defs><mask id="cres"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="22" r="21" fill="#000"/></mask></defs>
+  <rect width="64" height="64" rx="14" fill="#0F1733"/>
+  <g transform="translate(3 2) scale(.9)">
+    <circle cx="29" cy="33" r="26" fill="#F5E6C8" mask="url(#cres)"/>
+    <path d="M41 22 C47 29 51 33 51 39 A10 10 0 0 1 31 39 C31 33 35 29 41 22 Z" fill="#EF8A2B"/>
+    <path d="M41 31 C44 35 46 37 46 40 A5 5 0 0 1 36 40 C36 37 38 35 41 31 Z" fill="#FFD08A"/>
+    <path d="M49 13 A11 11 0 0 1 55 21" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M52 6 A18 18 0 0 1 62 20" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+  </g>
+</svg>

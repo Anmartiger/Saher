@@ -1,0 +1,11 @@
+{
+  "note": "SYNTHETIC test data, not a real household",
+  "home_name": "بيت تجريبي",
+  "address": "إربد، حي تجريبي، عمارة 12، الطابق الثاني (عنوان مصطنع)",
+  "sensor_room": "غرفة النوم",
+  "occupants": 4,
+  "vulnerable": "جدة كبيرة بالسن وطفل عمره 3 سنين",
+  "bedtime": "23:00",
+  "heater": "صوبة غاز",
+  "emergency_contact": "الجار أبو محمد (اسم مصطنع)"
+}
