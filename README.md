@@ -24,7 +24,7 @@ Saher watches a home's air all night. When carbon monoxide from a heater builds 
 answers, it tells a trusted person outside the home. Then it prepares a civil-defense report, and a **human** decides
 whether to send it.
 
-<p align="center"><img src="docs/img/arch.png" alt="Architecture: the ESP32 in the bedroom sends readings over HTTP to Saher's brain (a fixed rules engine plus the Claude agent), which uses Open-Meteo, SQLite and ntfy to reach the household and the emergency contact. A human approves before any report goes to civil defense." width="100%"></p>
+<p align="center"><img src="docs/img/arch.png" alt="Architecture: the ESP32 in the living room sends readings over HTTP to Saher's brain (a fixed rules engine plus the Claude agent), which uses Open-Meteo, SQLite and ntfy to reach the household and the emergency contact. A human approves before any report goes to civil defense." width="100%"></p>
 
 ## 2 · Danger levels and escalation
 
