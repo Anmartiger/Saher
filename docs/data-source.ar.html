@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ساهر: بيان مصدر البيانات</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="cres"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="22" r="21" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <circle cx="29" cy="33" r="26" fill="#F5E6C8" mask="url(#cres)"/>
+      <path d="M41 22 C47 29 51 33 51 39 A10 10 0 0 1 31 39 C31 33 35 29 41 22 Z" fill="#EF8A2B"/>
+      <path d="M41 31 C44 35 46 37 46 40 A5 5 0 0 1 36 40 C36 37 38 35 41 31 Z" fill="#FFD08A"/>
+      <path d="M49 13 A11 11 0 0 1 55 21" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M52 6 A18 18 0 0 1 62 20" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="cover">
+  <div class="stars"><i style="top:6mm;left:48mm"></i><i style="top:16mm;left:62mm"></i><i style="top:9mm;left:80mm"></i><i style="top:24mm;left:56mm"></i><i style="top:5mm;left:98mm"></i><i style="top:20mm;left:106mm"></i></div>
+  <div class="txt">
+    <div class="comp">مسابقة RoboCraft 2.0.0 لوكلاء الذكاء الاصطناعي والأتمتة، المرحلة الثانية: النموذج الأولي العامل</div>
+    <h1>ساهر<span class="lat">SAHER</span></h1>
+    <div class="tagline">بيان مصدر البيانات</div>
+    <div class="meta"><span>الفريق <b>Obsibyte</b></span><span>المسار <b>الطوارئ وإدارة الأزمات</b></span></div>
+  </div>
+  <svg class="logo"><use href="#mark"/></svg>
+</header>
+
+<main class="wrap">
+
+<div class="sec"><span class="sn">1</span><h2>المصادر الثلاثة المعتمدة، وأين تقع بياناتنا</h2></div>
+<div class="cats">
+  <div style="--c:var(--green)"><span class="n">3</span><span class="k">بيانات مصطنعة ولّدها الفريق</span>قراءات سيناريوهات الخطر، وقراءات حسّاسنا في هواء نظيف، وملف البيت التجريبي.</div>
+  <div style="--c:var(--night2)"><span class="n">2</span><span class="k">بيانات مفتوحة منشورة رسميًا</span>توقّعات الطقس من Open-Meteo، وإحصاءات الدفاع المدني والأمن العام.</div>
+  <div style="--c:var(--muted)"><span class="n">0</span><span class="k">بيانات حقيقية بموافقة خطية</span>غير مستخدمة. لم تقدّم أي جهة بيانات، فلا حاجة إلى وثيقة موافقة.</div>
+</div>
+
+<div class="sec"><span class="sn">2</span><h2>البيانات المستخدمة فعليًا في النموذج</h2></div>
+<table>
+  <tr><th style="width:24%">البيانات</th><th style="width:19%">الفئة</th><th>التفاصيل</th></tr>
+  <tr><td class="k">قراءات CO الخطرة (سيناريوهات الاختبار)</td><td><span class="tag">مصطنعة</span></td><td>يولّد <code>replay.py</code> منحنيات لأول أكسيد الكربون والحرارة: ليلة طبيعية، وتسرّب بطيء، وقفزة مفاجئة، وحريق، وتعافٍ، وانقطاع الحسّاس، ومنحنيات مخصّصة يدخلها المستخدم. وكل قراءة تُخزَّن بوسم <code>source=synthetic</code>. ولا نحرق أي مادة لتوليد غاز حقيقي.</td></tr>
+  <tr><td class="k">قراءات الحسّاس في هواء نظيف</td><td><span class="tag">ولّدها الفريق</span></td><td>قراءات جهازنا (ESP32 وMQ-7 وDHT11) في غرفتنا، للمعايرة والعرض الحي. لا تحوي أي معلومة شخصية، بل قيم الغاز والحرارة والرطوبة فقط.</td></tr>
+  <tr><td class="k">ملف البيت (<code>home.json</code>)</td><td><span class="tag">مصطنعة</span></td><td>بيت افتراضي: عنوان وساكنون وجهة طوارئ وهمية («الجار أبو محمد» اسم مصطنع)، والملف نفسه موسوم بأنه بيانات اختبار.</td></tr>
+  <tr><td class="k">توقّعات الطقس</td><td><span class="tag" style="--c:var(--night2)">مفتوحة رسمية</span></td><td>واجهة Open-Meteo العامة (open-meteo.com): توقّعات بالساعة لموقع على مستوى المدينة (إربد افتراضيًا).</td></tr>
+  <tr><td class="k">إحصاءات المشكلة</td><td><span class="tag" style="--c:var(--night2)">منشورة رسميًا</span></td><td>تصريحات الدفاع المدني ومديرية الأمن العام، موثّقة بتواريخها ومصادرها في تقرير المرحلة الأولى.</td></tr>
+</table>
+
+<div class="sec"><span class="sn">3</span><h2>ضمانات الخصوصية والأمان</h2></div>
+<ul>
+  <li><b>لا تُستخدم أي بيانات شخصية حقيقية</b> لأشخاص قابلين للتعرّف عليهم، لا في الكود ولا في قاعدة البيانات ولا في العرض.</li>
+  <li>ساهر يقيس الهواء فقط: <b>لا كاميرات ولا ميكروفونات</b>، ولا تُشارَك بيانات البيت مع أي جهة. والتقرير لا يصل إلى الدفاع المدني إلا بموافقة إنسان.</li>
+  <li><b>لا توجد مفاتيح حقيقية في المستودع:</b> الملفات <code>.env</code> و<code>secrets.h</code> وقاعدة البيانات والتقارير مستثناة من git، وملف <code>.env.example</code> فيه قيم بديلة فقط.</li>
+</ul>
+
+<div class="closing">
+  <svg><use href="#mark"/></svg>
+  <div>كل خطر يراه ساهر في هذا النموذج <b>مصطنع ومعلَن</b>: موسوم في قاعدة البيانات، وتكتب لوحة التحكّم فوق الرسم «بيانات مصطنعة للتجربة» أو «حساس حقيقي».</div>
+</div>
+
+</main>
+</body>
+</html>

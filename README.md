@@ -52,5 +52,6 @@ Readings from `replay.py` are **synthetic** and tagged `source=synthetic`. The h
 synthetic. Real readings come only from our own test sensor. No personal data is used.
 
 ## Documents
-Technical description: [English](docs/technical-description.en.md) · [العربية](docs/technical-description.ar.md).
-Data source statement: [English](docs/data-source.en.md) · [العربية](docs/data-source.ar.md). PDF copies are in `docs/`.
+Technical description: [English](docs/technical-description.en.pdf) · [العربية](docs/technical-description.ar.pdf).
+Data source statement: [English](docs/data-source.en.pdf) · [العربية](docs/data-source.ar.pdf).
+The PDFs are built from the HTML files next to them with `docs/build.sh` (Chromium).

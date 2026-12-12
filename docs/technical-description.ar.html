@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ساهر: الوصف التقني الموجز</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="cres"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="22" r="21" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <circle cx="29" cy="33" r="26" fill="#F5E6C8" mask="url(#cres)"/>
+      <path d="M41 22 C47 29 51 33 51 39 A10 10 0 0 1 31 39 C31 33 35 29 41 22 Z" fill="#EF8A2B"/>
+      <path d="M41 31 C44 35 46 37 46 40 A5 5 0 0 1 36 40 C36 37 38 35 41 31 Z" fill="#FFD08A"/>
+      <path d="M49 13 A11 11 0 0 1 55 21" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M52 6 A18 18 0 0 1 62 20" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5A6482"/></marker>
+    <marker id="ahE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#EF8A2B"/></marker>
+  </defs>
+</svg>
+
+<header class="cover">
+  <div class="stars"><i style="top:6mm;left:48mm"></i><i style="top:16mm;left:62mm"></i><i style="top:9mm;left:80mm"></i><i style="top:24mm;left:56mm"></i><i style="top:5mm;left:98mm"></i><i style="top:20mm;left:106mm"></i></div>
+  <div class="txt">
+    <div class="comp">مسابقة RoboCraft 2.0.0 لوكلاء الذكاء الاصطناعي والأتمتة، المرحلة الثانية: النموذج الأولي العامل</div>
+    <h1>ساهر<span class="lat">SAHER</span></h1>
+    <div class="tagline">الوصف التقني الموجز</div>
+    <div class="meta"><span>الفريق <b>Obsibyte</b></span><span>المسار <b>الطوارئ وإدارة الأزمات</b></span><span>النموذج <b>Claude Haiku 5.5</b></span></div>
+  </div>
+  <svg class="logo"><use href="#mark"/></svg>
+</header>
+
+<main class="wrap">
+
+<div class="sec"><span class="sn">1</span><h2>معمارية النظام</h2></div>
+<figure>
+<svg class="arch" viewBox="0 0 680 228" xmlns="http://www.w3.org/2000/svg">
+  <rect x="520" y="22" width="152" height="196" rx="10" fill="#EEF1F7" stroke="#9FB0CC"/>
+  <text x="596" y="44" text-anchor="middle" class="t1" fill="#0F1733">غرفة النوم</text>
+  <g class="t2" text-anchor="middle" fill="#1F2740">
+    <rect x="532" y="56" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="596" y="71">أول أكسيد الكربون MQ-7</text>
+    <rect x="532" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="596" y="98">الحرارة والرطوبة DHT11</text>
+    <rect x="532" y="110" width="128" height="22" rx="5" fill="#1C2750"/><text x="596" y="125" fill="#fff">متحكّم ESP32</text>
+    <text x="596" y="148" class="t3" fill="#5A6482">تغذية: محوّل 5V ← وحدة تغذية</text>
+    <rect x="532" y="184" width="128" height="24" rx="5" fill="#FFF3E8" stroke="#EF8A2B"/><text x="596" y="200">صفّارة + إنذار محلي</text>
+  </g>
+  <line x1="530" y1="121" x2="448" y2="96" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="490" y="100" text-anchor="middle" class="t3" fill="#5A6482">قراءات HTTP</text>
+  <line x1="448" y1="186" x2="528" y2="196" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="488" y="182" text-anchor="middle" class="t3" fill="#5A6482">أمر الصفّارة</text>
+  <rect x="270" y="22" width="176" height="196" rx="12" fill="#0F1733"/>
+  <use href="#mark" x="282" y="28" width="30" height="30"/>
+  <text x="380" y="48" text-anchor="middle" class="t1" fill="#fff">عقل ساهر</text>
+  <rect x="284" y="66" width="148" height="62" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
+  <text x="358" y="90" text-anchor="middle" class="t2" fill="#fff" font-weight="700">محرّك القواعد</text>
+  <text x="358" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">العتبات وسرعة الارتفاع وكشف الحريق</text>
+  <text x="358" y="121" text-anchor="middle" class="t3" fill="#AEB8D6">قرارات ثابتة لا يغيّرها النموذج</text>
+  <rect x="284" y="140" width="148" height="66" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
+  <text x="358" y="160" text-anchor="middle" class="t2" fill="#fff" font-weight="700">الوكيل · Claude Haiku 5.5</text>
+  <text x="358" y="178" text-anchor="middle" class="t3" fill="#AEB8D6">يقسّم الهدف ويستدعي الأدوات</text>
+  <text x="358" y="193" text-anchor="middle" class="t3" fill="#AEB8D6">+ وضع احتياطي بلا نموذج لغوي</text>
+  <g class="t2" text-anchor="middle">
+    <rect x="148" y="22" width="104" height="44" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="200" y="40" fill="#0F1733" font-weight="700">Open-Meteo</text><text x="200" y="57" class="t3" fill="#5A6482">توقّعات حرارة الليلة</text>
+    <rect x="148" y="78" width="104" height="44" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="200" y="96" fill="#0F1733" font-weight="700">SQLite</text><text x="200" y="113" class="t3" fill="#5A6482">السجل والتقارير</text>
+    <rect x="148" y="150" width="104" height="56" rx="8" fill="#FFF3E8" stroke="#EF8A2B"/><text x="200" y="170" fill="#0F1733" font-weight="700">ntfy</text><text x="200" y="186" class="t3" fill="#5A6482">إشعارات بأزرار</text><text x="200" y="199" class="t3" fill="#5A6482">+ لوحة التحكّم</text>
+  </g>
+  <line x1="268" y1="44" x2="254" y2="44" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="268" y1="100" x2="254" y2="100" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="268" y1="178" x2="254" y2="178" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <g class="t2" text-anchor="middle">
+    <rect x="8" y="22" width="112" height="36" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="64" y="44" fill="#0F1733" font-weight="700">أهل البيت</text>
+    <rect x="8" y="70" width="112" height="36" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="64" y="92" fill="#0F1733" font-weight="700">جهة الطوارئ</text>
+    <rect x="18" y="124" width="92" height="28" rx="14" fill="#EF8A2B"/><text x="64" y="142" fill="#fff" font-weight="700">موافقة بشرية</text>
+    <rect x="8" y="172" width="112" height="40" rx="8" fill="#C8372D"/><text x="64" y="190" fill="#fff" font-weight="700">الدفاع المدني</text><text x="64" y="204" class="t3" fill="#FBE3E0">تقرير + زر اتصال 911</text>
+  </g>
+  <line x1="146" y1="166" x2="122" y2="46" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="146" y1="174" x2="122" y2="94" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="64" y1="107" x2="64" y2="122" stroke="#EF8A2B" stroke-width="1.8" marker-end="url(#ahE)"/>
+  <line x1="64" y1="153" x2="64" y2="170" stroke="#EF8A2B" stroke-width="1.8" marker-end="url(#ahE)"/>
+</svg>
+<figcaption>عملية بايثون واحدة (<code>saher.py</code>) على حاسوب البيت أو Raspberry Pi تجمع الخادم ومحرّك القواعد والوكيل. الحسّاس يرسل قراءة كل 10 إلى 120 ثانية، ويستلم في الرد أمر الصفّارة ووتيرة القراءة.</figcaption>
+</figure>
+<ul>
+  <li><b>الوكيل:</b> حين يخرج المستوى عن «طبيعي» تُفتح حادثة، ويستلم الوكيل هدفًا: «تعامل مع الحادثة حتى تنتهي». فيقسّمه بنفسه إلى خطوات: يفحص الوضع، يراسل الأهل، ينتظر، يعيد الفحص، يصعّد، يطلب الموافقة، يكتب التقرير، ثم يغلق. وفي هدف ثانٍ، «احمِ هذا البيت الليلة»، يقرأ الطقس ويختار وتيرة القراءة ويرسل تذكيرًا قبل النوم.</li>
+  <li><b>الحماية من الأعطال:</b> إذا تعذّر الوصول إلى النموذج تتولّى نسخة من البروتوكول قائمة على القواعد الحادثةَ المفتوحة. وإذا صمت الحسّاس يصل إشعار بأن «البيت بلا مراقبة». وإذا انقطع الواي فاي تعمل صفّارة ESP32 محليًا عند قراءة عالية جدًا.</li>
+</ul>
+
+<div class="sec"><span class="sn">2</span><h2>الأدوات الخارجية ودور كل منها</h2></div>
+<table>
+  <tr><th style="width:21%">الأداة</th><th style="width:17%">الاستدعاء</th><th>الدور</th></tr>
+  <tr><td class="k">Claude API</td><td>HTTPS</td><td>التخطيط واختيار الأدوات وصياغة الرسائل باللهجة الأردنية وكتابة تقارير الحوادث</td></tr>
+  <tr><td class="k">ntfy.sh</td><td>HTTPS (إشعار)</td><td>تنبيهات لهاتف الأهل وجهة الطوارئ. أزرار «أنا بخير» و«بلّغ» و«تحت السيطرة» تتصل مباشرة بساهر</td></tr>
+  <tr><td class="k">Open-Meteo</td><td>HTTPS</td><td>توقّعات الليلة بالساعة. الليلة الباردة (أقل من 5°م) تعني مراقبة أسرع وتذكيرًا قبل النوم</td></tr>
+  <tr><td class="k">ESP32 والصفّارة</td><td>HTTP محلي</td><td>قراءات حقيقية لأول أكسيد الكربون والحرارة. والصفّارة هي الإجراء المادي داخل البيت</td></tr>
+  <tr><td class="k">SQLite و<code>reports/</code></td><td>محلي</td><td>القراءات والأحداث والموافقات وتقارير الحوادث (سجل قابل للتدقيق)</td></tr>
+</table>
+<p class="note">لا توجد أدوات وهمية: كل أداة تنفّذ اتصالًا شبكيًا أو إجراءً ماديًا أو كتابة في قاعدة البيانات، وتعود نتيجتها الفعلية إلى النموذج.</p>
+
+<div class="sec"><span class="sn">3</span><h2>النموذج اللغوي وسبب اختياره</h2></div>
+<p><b>Claude Haiku 5.5</b> (<code>claude-haiku-5-5</code>، ويمكن تغييره عبر <code>SAHER_MODEL</code>). اخترناه لأنه يستدعي الأدوات بثبات على عدة خطوات، ويكتب باللهجة العربية جيدًا، ويستجيب بسرعة في الطوارئ، وسعره منخفض جدًا.
+<b>تقسيم المسؤولية:</b> النموذج لا يحدّد مستوى الخطر أبدًا، فالكود يحدّده وفق المقياس أدناه (مستند إلى نقاط الإنذار في معيار UL 2034 مع هامش أبكر). أما النموذج فيقرّر <b>ماذا يفعل وماذا يقول</b> ضمن هذه الحدود.</p>
+<div class="gauge">
+  <div><div class="bar" style="background:var(--green)"></div><div class="lv">طبيعي</div><div class="rng">أقل من 35 ppm</div><div class="do">مراقبة صامتة وتسجيل</div></div>
+  <div><div class="bar" style="background:var(--amber)"></div><div class="lv">تنبيه</div><div class="rng">35 إلى 70، أو +15 خلال 10 دقائق</div><div class="do">رسالة للأهل: تهوية وإطفاء الصوبة</div></div>
+  <div><div class="bar" style="background:var(--ember)"></div><div class="lv">خطر</div><div class="rng">70 إلى 150 ppm</div><div class="do">صفّارة تلقائية، ثم جهة الطوارئ إن لم يرد أحد</div></div>
+  <div><div class="bar" style="background:var(--red)"></div><div class="lv">حرج</div><div class="rng">أكثر من 150، أو +50 خلال دقيقة، أو حرارة +8°م خلال دقيقتين مع CO (حريق)</div><div class="do">كل ما سبق فورًا، وطلب الموافقة البشرية</div></div>
+</div>
+
+<div class="sec"><span class="sn">4</span><h2>نقطة الموافقة البشرية</h2></div>
+<div class="steps">
+  <div><b>1 · تنبيه الأهل</b>رسالة ntfy بزر «أنا بخير»</div>
+  <div style="--c:var(--green)"><b>2 · الصفّارة</b>تلقائية عند «خطر»، أو يشغّلها الوكيل إن لم يرد أحد</div>
+  <div style="--c:var(--green)"><b>3 · جهة الطوارئ</b>بعد 120 ثانية دون «أنا بخير»</div>
+  <div class="human" style="--c:var(--ember)"><b>4 · قرار الإنسان</b>«🚒 بلّغ الدفاع المدني» أو «👍 تحت السيطرة»</div>
+  <div style="--c:var(--red)"><b>5 · التقرير و911</b>يُحفظ ويُرسل مع زر اتصال 911</div>
+</div>
+<ul>
+  <li><b>موضعها:</b> أداة <code>request_civil_defense_approval</code>. لا تُعرض إلا عند «خطر» أو «حرج»، والسياسة تطلبها فورًا عند «حرج» أو حريق. ويرى الإنسان ملخّصًا يكتبه الوكيل (القراءات وتطوّرها، ونوع الخطر، وعدد الساكنين) على هاتف الأهل وهاتف جهة الطوارئ وعلى لوحة التحكّم.</li>
+  <li><b>منفّذة في الكود لا في التعليمات فقط:</b> أداة <code>send_civil_defense_report</code> ترفض العمل (<code>PermissionError</code>) ما لم يختر إنسان «بلّغ» لرقم الموافقة نفسه، ويتحقّق <code>test_saher.py</code> من ذلك. والاتصال بـ911 يجريه إنسان، فساهر لا يتصل بالدفاع المدني بنفسه. ولا تُغلق الحادثة إلا بعد «أنا بخير» وعودة القراءات إلى «طبيعي».</li>
+</ul>
+
+<div class="sec"><span class="sn">5</span><h2>ما أُنجز وما لم يُنجز، بصراحة</h2></div>
+<div class="status">
+  <div style="--c:var(--green)"><h3>✓ أُنجز ويعمل</h3><ul>
+    <li>برنامج ESP32 (MQ-7 وDHT11 وصفّارة) مع إنذار محلي</li>
+    <li>محرّك القواعد مع سرعة الارتفاع وكشف الحريق</li>
+    <li>وكيل الحادثة بالتصعيد الكامل حتى الإغلاق والتقرير</li>
+    <li>وكيل خطة الليلة اعتمادًا على الطقس</li>
+    <li>إشعارات ntfy بأزرار، وبوابة الموافقة</li>
+    <li>مراقبة انقطاع الحسّاس، ووضع احتياطي دون نموذج</li>
+    <li>لوحة تحكّم، وسيناريوهات اختبار ومدخل مخصّص، وفحوص آلية</li>
+  </ul></div>
+  <div style="--c:var(--amber)"><h3>↻ تغيّر عن المرحلة الأولى</h3><ul>
+    <li><b>أُلغي MQ-2</b>: الحريق يُستدلّ عليه من ارتفاع الحرارة مع CO</li>
+    <li><b>ntfy</b> بدل تيليجرام (مجاني، بلا حساب، يدعم الأزرار)</li>
+    <li><b>HTTP</b> بدل MQTT (خادم أقل، والرد يحمل أمر الصفّارة)</li>
+    <li><b>DHT11</b> بدل DHT22 (سطر واحد يعيده)</li>
+    <li>التغذية: محوّل 5V عبر وحدة تغذية للوحة التجارب</li>
+  </ul><p class="note">المشكلة والمسار لم يتغيّرا.</p></div>
+  <div style="--c:var(--muted)"><h3>– لم يُنجز بعد</h3><ul>
+    <li>مُرحّل مروحة الشفط، فالصفّارة هي الإجراء المادي الوحيد</li>
+    <li>التقرير الليلي الصباحي، والتقارير حاليًا لكل حادثة</li>
+    <li>60 ليلة مصطنعة و10 بيوت، وبدلها 6 سيناريوهات وبيت واحد</li>
+    <li>دقة MQ-7 تقريبية (معايرة بنقطة واحدة دون تدوير المسخّن)</li>
+    <li>لا تسجيل دخول للوحة، فهي لشبكة البيت المحلية فقط</li>
+  </ul></div>
+</div>
+
+<div class="sec"><span class="sn">6</span><h2>التكلفة التشغيلية الشهرية التقديرية (لبيت واحد)</h2></div>
+<div class="cost">
+  <div><span class="k">≈ 0.25 $</span>Claude Haiku 5.5: قرابة مليوني رمز إدخال و85 ألف رمز إخراج شهريًا</div>
+  <div><span class="k">0</span>ntfy.sh (الخطة المجانية) وOpen-Meteo (مجاني لغير التجاري)</div>
+  <div><span class="k">&lt; 0.5 د.أ</span>كهرباء ESP32 والمسخّن (نحو 1 واط) وRaspberry Pi (نحو 5 واط)</div>
+  <div class="total"><span class="k">&lt; 1 $ شهريًا</span>إجمالي التشغيل، والعتاد لمرة واحدة نحو 35 دينارًا بأسعار السوق الأردني</div>
+</div>
+<p class="note">افتراض الاستهلاك: 30 خطة ليلية (نحو 15 ألف رمز إدخال لكل منها) ونحو 5 حوادث شهريًا (نحو 300 ألف لكل منها)، بسعر 0.10 $ لكل مليون رمز إدخال و0.50 $ لكل مليون رمز إخراج. والنسخة التجارية تحتاج خطة Open-Meteo مدفوعة وخادم ntfy خاصًا.</p>
+
+</main>
+</body>
+</html>

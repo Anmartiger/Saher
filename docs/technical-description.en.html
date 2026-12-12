@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Saher: Technical Description</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="cres"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="22" r="21" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <circle cx="29" cy="33" r="26" fill="#F5E6C8" mask="url(#cres)"/>
+      <path d="M41 22 C47 29 51 33 51 39 A10 10 0 0 1 31 39 C31 33 35 29 41 22 Z" fill="#EF8A2B"/>
+      <path d="M41 31 C44 35 46 37 46 40 A5 5 0 0 1 36 40 C36 37 38 35 41 31 Z" fill="#FFD08A"/>
+      <path d="M49 13 A11 11 0 0 1 55 21" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M52 6 A18 18 0 0 1 62 20" fill="none" stroke="#F5E6C8" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5A6482"/></marker>
+    <marker id="ahE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#EF8A2B"/></marker>
+  </defs>
+</svg>
+
+<header class="cover">
+  <div class="stars"><i style="top:6mm;right:48mm"></i><i style="top:16mm;right:62mm"></i><i style="top:9mm;right:80mm"></i><i style="top:24mm;right:56mm"></i><i style="top:5mm;right:98mm"></i><i style="top:20mm;right:106mm"></i></div>
+  <div class="txt">
+    <div class="comp">RoboCraft 2.0.0 AI Agents &amp; Automation Competition · Phase 2: Working Prototype</div>
+    <h1>Saher<span class="lat">ساهر</span></h1>
+    <div class="tagline">Technical Description</div>
+    <div class="meta"><span>Team <b>Obsibyte</b></span><span>Track <b>Emergency &amp; Crisis Management</b></span><span>Model <b>Claude Haiku 5.5</b></span></div>
+  </div>
+  <svg class="logo"><use href="#mark"/></svg>
+</header>
+
+<main class="wrap">
+
+<div class="sec"><span class="sn">1</span><h2>System architecture</h2></div>
+<figure>
+<svg class="arch" viewBox="0 0 680 228" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="22" width="152" height="196" rx="10" fill="#EEF1F7" stroke="#9FB0CC"/>
+  <text x="84" y="44" text-anchor="middle" class="t1" fill="#0F1733">Bedroom</text>
+  <g class="t2" text-anchor="middle" fill="#1F2740">
+    <rect x="20" y="56" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="71">MQ-7 carbon monoxide</text>
+    <rect x="20" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="98">DHT11 temp &amp; humidity</text>
+    <rect x="20" y="110" width="128" height="22" rx="5" fill="#1C2750"/><text x="84" y="125" fill="#fff">ESP32 controller</text>
+    <text x="84" y="148" class="t3" fill="#5A6482">Power: 5 V adapter + module</text>
+    <rect x="20" y="184" width="128" height="24" rx="5" fill="#FFF3E8" stroke="#EF8A2B"/><text x="84" y="200">Buzzer + local alarm</text>
+  </g>
+  <line x1="150" y1="121" x2="232" y2="96" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="196" y="124" text-anchor="middle" class="t3" fill="#5A6482">HTTP readings</text>
+  <line x1="232" y1="186" x2="152" y2="196" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="192" y="182" text-anchor="middle" class="t3" fill="#5A6482">buzzer command</text>
+  <rect x="234" y="22" width="176" height="196" rx="12" fill="#0F1733"/>
+  <use href="#mark" x="368" y="28" width="30" height="30"/>
+  <text x="300" y="48" text-anchor="middle" class="t1" fill="#fff">Saher's brain</text>
+  <rect x="248" y="66" width="148" height="62" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
+  <text x="322" y="90" text-anchor="middle" class="t2" fill="#fff" font-weight="700">Rules engine</text>
+  <text x="322" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">thresholds, rate of rise, fire check</text>
+  <text x="322" y="121" text-anchor="middle" class="t3" fill="#AEB8D6">fixed: the LLM never changes them</text>
+  <rect x="248" y="140" width="148" height="66" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
+  <text x="322" y="160" text-anchor="middle" class="t2" fill="#fff" font-weight="700">Agent · Claude Haiku 5.5</text>
+  <text x="322" y="178" text-anchor="middle" class="t3" fill="#AEB8D6">splits the goal, calls the tools</text>
+  <text x="322" y="193" text-anchor="middle" class="t3" fill="#AEB8D6">+ fallback without the LLM</text>
+  <g class="t2" text-anchor="middle">
+    <rect x="428" y="22" width="104" height="44" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="480" y="40" fill="#0F1733" font-weight="700">Open-Meteo</text><text x="480" y="57" class="t3" fill="#5A6482">tonight's forecast</text>
+    <rect x="428" y="78" width="104" height="44" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="480" y="96" fill="#0F1733" font-weight="700">SQLite</text><text x="480" y="113" class="t3" fill="#5A6482">log and reports</text>
+    <rect x="428" y="150" width="104" height="56" rx="8" fill="#FFF3E8" stroke="#EF8A2B"/><text x="480" y="170" fill="#0F1733" font-weight="700">ntfy</text><text x="480" y="186" class="t3" fill="#5A6482">push with buttons</text><text x="480" y="199" class="t3" fill="#5A6482">+ dashboard</text>
+  </g>
+  <line x1="412" y1="44" x2="426" y2="44" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="412" y1="100" x2="426" y2="100" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="412" y1="178" x2="426" y2="178" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <g class="t2" text-anchor="middle">
+    <rect x="560" y="22" width="112" height="36" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="616" y="44" fill="#0F1733" font-weight="700">Household</text>
+    <rect x="560" y="70" width="112" height="36" rx="8" fill="#fff" stroke="#9FB0CC"/><text x="616" y="92" fill="#0F1733" font-weight="700">Emergency contact</text>
+    <rect x="570" y="124" width="92" height="28" rx="14" fill="#EF8A2B"/><text x="616" y="142" fill="#fff" font-weight="700">Human approval</text>
+    <rect x="560" y="172" width="112" height="40" rx="8" fill="#C8372D"/><text x="616" y="190" fill="#fff" font-weight="700">Civil defense</text><text x="616" y="204" class="t3" fill="#FBE3E0">report + 911 call button</text>
+  </g>
+  <line x1="534" y1="166" x2="558" y2="46" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="534" y1="174" x2="558" y2="94" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="616" y1="107" x2="616" y2="122" stroke="#EF8A2B" stroke-width="1.8" marker-end="url(#ahE)"/>
+  <line x1="616" y1="153" x2="616" y2="170" stroke="#EF8A2B" stroke-width="1.8" marker-end="url(#ahE)"/>
+</svg>
+<figcaption>One Python process (<code>saher.py</code>) on the home laptop or a Raspberry Pi runs the server, the rules engine and the agent. The sensor posts a reading every 10–120 s, and the reply carries the buzzer command and the reading rate.</figcaption>
+</figure>
+<ul>
+  <li><b>Agent:</b> when the level leaves NORMAL, an incident opens and the agent gets a goal: <i>"handle this incident until it is resolved."</i> It splits the goal into its own steps: check the situation, message the family, wait, re-check, escalate, ask for approval, write the report, and close. A second goal, <i>"protect this home tonight,"</i> makes it read the forecast, set the reading rate and send a bedtime reminder.</li>
+  <li><b>When something fails:</b> if the LLM can't be reached, a rule-based copy of the protocol takes over the open incident. If the sensor goes silent, a "home unmonitored" alert goes out. If WiFi drops, the ESP32 still sounds its buzzer locally on a very high reading.</li>
+</ul>
+
+<div class="sec"><span class="sn">2</span><h2>External tools and their roles</h2></div>
+<table>
+  <tr><th style="width:21%">Tool</th><th style="width:15%">Call</th><th>Role</th></tr>
+  <tr><td class="k">Claude API</td><td>HTTPS</td><td>Planning, choosing tools, writing Jordanian-Arabic messages and incident reports</td></tr>
+  <tr><td class="k">ntfy.sh</td><td>HTTPS push</td><td>Alerts to the household's and the emergency contact's phones. The «I'm safe», «report» and «under control» buttons call straight back into Saher</td></tr>
+  <tr><td class="k">Open-Meteo</td><td>HTTPS</td><td>Tonight's hourly forecast. A cold night (below 5 °C) means faster monitoring and a bedtime reminder</td></tr>
+  <tr><td class="k">ESP32 + buzzer</td><td>HTTP (LAN)</td><td>Real CO and temperature readings. The buzzer is the physical action inside the home</td></tr>
+  <tr><td class="k">SQLite + <code>reports/</code></td><td>Local</td><td>Readings, events, approvals and incident reports (an audit trail)</td></tr>
+</table>
+<p class="note">There are no stub tools: every tool makes a network call, a physical action or a database write, and its real result goes back to the model.</p>
+
+<div class="sec"><span class="sn">3</span><h2>Language model and why</h2></div>
+<p><b>Claude Haiku 5.5</b> (<code>claude-haiku-5-5</code>, set with <code>SAHER_MODEL</code>). We chose it for reliable multi-step tool use, good Arabic-dialect writing, low latency in an emergency, and a very low price.
+<b>Who decides what:</b> the LLM never sets the danger level. The code sets it on the scale below, which is based on the UL 2034 alarm points with an earlier margin. The LLM decides <b>what to do and what to say</b> inside those limits.</p>
+<div class="gauge">
+  <div><div class="bar" style="background:var(--green)"></div><div class="lv">NORMAL</div><div class="rng">below 35 ppm</div><div class="do">Silent monitoring and logging</div></div>
+  <div><div class="bar" style="background:var(--amber)"></div><div class="lv">WARNING</div><div class="rng">35–70 ppm, or +15 in 10 min</div><div class="do">Message the family: ventilate, turn off the heater</div></div>
+  <div><div class="bar" style="background:var(--ember)"></div><div class="lv">DANGER</div><div class="rng">70–150 ppm</div><div class="do">Buzzer sounds automatically; then the emergency contact if nobody answers</div></div>
+  <div><div class="bar" style="background:var(--red)"></div><div class="lv">CRITICAL</div><div class="rng">above 150, or +50 in 1 min, or +8 °C in 2 min with CO (fire)</div><div class="do">All of the above at once, and a request for human approval</div></div>
+</div>
+
+<div class="sec"><span class="sn">4</span><h2>Human approval point</h2></div>
+<div class="steps">
+  <div><b>1 · Alert the family</b>ntfy message with an «I'm safe» button</div>
+  <div style="--c:var(--green)"><b>2 · Buzzer</b>Automatic at DANGER, or the agent sounds it if nobody answers</div>
+  <div style="--c:var(--green)"><b>3 · Emergency contact</b>After 120 s with no «I'm safe»</div>
+  <div class="human" style="--c:var(--ember)"><b>4 · A human decides</b>«🚒 Report to civil defense» or «👍 Under control»</div>
+  <div style="--c:var(--red)"><b>5 · Report and 911</b>Saved and sent with a 911 call button</div>
+</div>
+<ul>
+  <li><b>Where:</b> the <code>request_civil_defense_approval</code> tool. It is offered only at DANGER or CRITICAL, and the policy asks for it immediately at CRITICAL or fire. The person sees a summary written by the agent (readings and trend, hazard type, number of occupants) on the household's phone, on the emergency contact's phone and on the dashboard.</li>
+  <li><b>Enforced in code, not only in the prompt:</b> <code>send_civil_defense_report</code> raises <code>PermissionError</code> unless a human chose «report» for that same approval ID, and <code>test_saher.py</code> checks this. A person makes the 911 call: Saher never contacts civil defense itself. The incident closes only after «I'm safe» and a return to NORMAL.</li>
+</ul>
+
+<div class="sec"><span class="sn">5</span><h2>What is done and what is not, honestly</h2></div>
+<div class="status">
+  <div style="--c:var(--green)"><h3>✓ Done and working</h3><ul>
+    <li>ESP32 firmware (MQ-7, DHT11, buzzer) with a local alarm</li>
+    <li>Rules engine with rate of rise and fire detection</li>
+    <li>Incident agent with the full escalation, through report and close</li>
+    <li>Night-plan agent based on the weather forecast</li>
+    <li>ntfy alerts with buttons, and the approval gate</li>
+    <li>Sensor-loss watchdog, and a fallback without the LLM</li>
+    <li>Dashboard, test scenarios with custom input, automated checks</li>
+  </ul></div>
+  <div style="--c:var(--amber)"><h3>↻ Changed from Phase 1</h3><ul>
+    <li><b>MQ-2 dropped</b>: fire is inferred from a temperature rise with CO</li>
+    <li><b>ntfy</b> instead of Telegram (free, no account, has buttons)</li>
+    <li><b>HTTP</b> instead of MQTT (one less server; the reply carries the buzzer command)</li>
+    <li><b>DHT11</b> instead of DHT22 (one line switches it back)</li>
+    <li>Power: 5 V adapter through a breadboard power module</li>
+  </ul><p class="note">The problem and the path are unchanged.</p></div>
+  <div style="--c:var(--muted)"><h3>– Not done yet</h3><ul>
+    <li>Exhaust-fan relay: the buzzer is the only physical action</li>
+    <li>Morning night summary: reports are per incident</li>
+    <li>60 synthetic nights and 10 homes: we use 6 scenarios and one home</li>
+    <li>MQ-7 accuracy is approximate (single-point calibration, no heater cycling)</li>
+    <li>No dashboard login: it is meant for the home LAN only</li>
+  </ul></div>
+</div>
+
+<div class="sec"><span class="sn">6</span><h2>Estimated monthly running cost (one home)</h2></div>
+<div class="cost">
+  <div><span class="k">≈ $0.25</span>Claude Haiku 5.5: about 2M input and 85k output tokens a month</div>
+  <div><span class="k">$0</span>ntfy.sh (free tier) and Open-Meteo (free for non-commercial use)</div>
+  <div><span class="k">&lt; 0.5 JD</span>Electricity: ESP32 + heater (~1 W) and a Raspberry Pi (~5 W)</div>
+  <div class="total"><span class="k">&lt; $1 / month</span>Total running cost. One-time hardware is about 35 JD at Jordanian prices</div>
+</div>
+<p class="note">Usage assumption: 30 night plans (~15k input tokens each) and about 5 incidents a month (~300k each), at $0.10 per million input tokens and $0.50 per million output tokens. A commercial version would need a paid Open-Meteo plan and its own ntfy server.</p>
+
+</main>
+</body>
+</html>
