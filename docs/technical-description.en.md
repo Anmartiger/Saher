@@ -91,6 +91,6 @@ checks for the thresholds, the approval gate and the close rules.
 | ntfy.sh (free tier) and Open-Meteo (free for non-commercial use) | $0 |
 | Electricity: ESP32 + MQ-7 heater (~1 W) and a Raspberry Pi (~5 W), all night | < 0.5 JD |
 | **Total running cost** | **under $1 / month** |
-| One-time hardware (approximate local prices): ESP32, MQ-7, DHT11, buzzer, breadboard, power module, adapter | ≈ 15–20 JD |
+| One-time hardware (Jordan prices): ESP32, MQ-7, DHT11, buzzer, breadboard, power module, adapter | ≈ 35 JD |
 
 A commercial version would add an Open-Meteo paid plan (or a self-hosted copy) and a self-hosted ntfy server.
