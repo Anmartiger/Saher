@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 770" width="1120" height="770" font-family="Alexandria, 'IBM Plex Sans', 'DejaVu Sans', sans-serif">
+  <!-- Saher wiring schematic. Pins match firmware/saher_esp32/saher_esp32.ino -->
+  <defs>
+    <style>
+      .t{font-size:13px;fill:#0F1733}.s{font-size:11px;fill:#5A6482}.h{font-size:15px;font-weight:700;fill:#0F1733}
+      .pin{font-size:12px;fill:#0F1733;font-weight:600}.w{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+      .v5{stroke:#C8372D}.v3{stroke:#EF8A2B}.gnd{stroke:#1C2750}.an{stroke:#E3AE2A}
+      .bz{stroke:#8A4FBF}.sda{stroke:#2F6FD0}.scl{stroke:#17A2B8}
+      .box{fill:#fff;stroke:#0F1733;stroke-width:2;rx:10}.board{fill:#EEF1F8;stroke:#0F1733;stroke-width:2.5}
+      .res{fill:#fff;stroke:#0F1733;stroke-width:2}.dot{fill:#0F1733}
+    </style>
+  </defs>
+  <rect width="1120" height="770" fill="#FBFBFD"/>
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#0F1733">Saher · wiring</text>
+  <text x="40" y="66" class="s">Each GPIO on the expansion board has a G / V / S row. Every part runs from 3V3 or a GPIO: no resistors, no 5 V wires. One common ground.</text>
+
+  <!-- power in -->
+  <rect x="28" y="334" width="118" height="74" class="box"/>
+  <text x="87" y="362" text-anchor="middle" class="h">5 V adapter</text>
+  <text x="87" y="380" text-anchor="middle" class="s">1 A or more</text>
+  <text x="87" y="396" text-anchor="middle" class="s">barrel plug</text>
+  <path d="M146 358 H200" class="w v5"/><path d="M146 384 H200" class="w gnd"/>
+  <text x="173" y="352" text-anchor="middle" class="s">+</text><text x="173" y="400" text-anchor="middle" class="s">−</text>
+
+  <!-- board -->
+  <rect x="200" y="90" width="250" height="560" rx="14" class="board"/>
+  <text x="325" y="276" text-anchor="middle" class="h">ESP32 DevKit 30-pin</text>
+  <text x="325" y="296" text-anchor="middle" class="t">on its expansion board</text>
+  <text x="325" y="598" text-anchor="middle" class="s">DC jack ← adapter</text>
+  <text x="325" y="616" text-anchor="middle" class="s">USB = flashing only</text>
+  <text x="325" y="634" text-anchor="middle" class="s">(unplug the adapter first)</text>
+  <g class="pin" text-anchor="end">
+    <text x="440" y="124">3V3 pin</text>
+    <text x="440" y="164">S · row 34 (GPIO34)</text>
+    <text x="440" y="244">G · row 34</text>
+    <text x="440" y="324">S · row 25 (GPIO25)</text>
+    <text x="440" y="364">G · row 25</text>
+    <text x="440" y="484">S · row 21 (SDA)</text>
+    <text x="440" y="524">S · row 22 (SCL)</text>
+    <text x="440" y="564">G (any)</text>
+  </g>
+
+  <!-- MQ-7: 3V3 supply, AO straight to GPIO34 -->
+  <path d="M450 120 H840" class="w v3"/>
+  <path d="M450 160 H840" class="w an"/>
+  <path d="M450 240 H840" class="w gnd"/>
+  <text x="645" y="148" class="s">direct, no resistors</text>
+  <rect x="840" y="95" width="240" height="170" class="box"/>
+  <text x="960" y="86" text-anchor="middle" class="h">MQ-7 module (CO)</text>
+  <g class="pin"><text x="852" y="124">VCC</text><text x="852" y="164">AO</text><text x="852" y="204">DO</text><text x="852" y="244">GND</text></g>
+  <text x="900" y="204" class="s">not connected</text>
+  <text x="1068" y="124" text-anchor="end" class="s">3.3 V, not V (5 V)</text>
+  <text x="1068" y="164" text-anchor="end" class="s">max 3.3 V: safe</text>
+  <text x="1068" y="180" text-anchor="end" class="s">for GPIO34</text>
+
+  <!-- buzzer -->
+  <path d="M450 320 H840" class="w bz"/>
+  <path d="M450 360 H840" class="w gnd"/>
+  <rect x="840" y="295" width="240" height="90" class="box"/>
+  <text x="960" y="288" text-anchor="middle" class="h">Active buzzer</text>
+  <g class="pin"><text x="852" y="324">+ (long leg)</text><text x="852" y="364">−</text></g>
+  <text x="1068" y="364" text-anchor="end" class="s">HIGH = beep</text>
+
+  <!-- OLED -->
+  <path d="M520 120 V440 H840" class="w v3"/><circle cx="520" cy="120" r="5" class="dot"/>
+  <path d="M450 480 H840" class="w sda"/>
+  <path d="M450 520 H840" class="w scl"/>
+  <path d="M450 560 H840" class="w gnd"/>
+  <rect x="840" y="415" width="240" height="170" class="box"/>
+  <text x="960" y="408" text-anchor="middle" class="h">0.96" OLED (SSD1306)</text>
+  <g class="pin"><text x="852" y="444">VCC</text><text x="852" y="484">SDA</text><text x="852" y="524">SCL</text><text x="852" y="564">GND</text></g>
+  <text x="1068" y="444" text-anchor="end" class="s">3.3 V, shared with MQ-7</text>
+  <text x="1068" y="484" text-anchor="end" class="s">I2C address 0x3C</text>
+  <text x="1068" y="524" text-anchor="end" class="s">wire by the labels:</text>
+  <text x="1068" y="540" text-anchor="end" class="s">pin order varies</text>
+
+  <!-- legend -->
+  <g transform="translate(-60 694)">
+    <path d="M100 0 H134" class="w v3"/><text x="142" y="5" class="t">3.3 V</text>
+    <path d="M210 0 H244" class="w gnd"/><text x="252" y="5" class="t">GND</text>
+    <path d="M320 0 H354" class="w an"/><text x="362" y="5" class="t">CO analog</text>
+    <path d="M460 0 H494" class="w bz"/><text x="502" y="5" class="t">buzzer</text>
+    <path d="M570 0 H604" class="w sda"/><text x="612" y="5" class="t">SDA</text>
+    <path d="M670 0 H704" class="w scl"/><text x="712" y="5" class="t">SCL</text>
+    <circle cx="782" cy="0" r="5" class="dot"/><text x="794" y="5" class="t">joined</text>
+    <text x="100" y="40" class="s">Multimeter check: the 3V3 pin reads 3.3 V, and S on row 34 stays between 0 and 3.3 V. Only one 3V3 pin? Use a Y-splitter for the MQ-7 and OLED.</text>
+  </g>
+</svg>
