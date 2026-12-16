@@ -12,12 +12,10 @@ import replay
 s.REPORTS = Path(tempfile.mkdtemp())
 
 # rules engine: thresholds from the Phase 1 proposal
-assert s.level_of(10) == (0, "co")
-assert s.level_of(35)[0] == 1 and s.level_of(20, rise_10m=15)[0] == 1
-assert s.level_of(70)[0] == 2 and s.level_of(150)[0] == 2
-assert s.level_of(151)[0] == 3 and s.level_of(40, rise_1m=50)[0] == 3
-assert s.level_of(40, temp_rise_2m=8) == (3, "fire")
-assert s.level_of(20, temp_rise_2m=10) == (0, "co")  # warm room alone is not a fire
+assert s.level_of(10) == 0
+assert s.level_of(35) == 1 and s.level_of(20, rise_10m=15) == 1
+assert s.level_of(70) == 2 and s.level_of(150) == 2
+assert s.level_of(151) == 3 and s.level_of(40, rise_1m=50) == 3
 
 # MQ-7 conversion is monotonic: more CO -> lower Rs -> higher pin voltage -> more ppm
 assert s.mq7_ppm(500) < s.mq7_ppm(1500) < s.mq7_ppm(3000)
@@ -25,7 +23,8 @@ assert s.mq7_ppm(500) < s.mq7_ppm(1500) < s.mq7_ppm(3000)
 # the approval gate: no civil-defense report without a human "report" decision
 s.run_agent = lambda *a, **k: None  # no LLM in tests
 s.S["incident"] = None
-s.on_reading({"co_ppm": 200, "source": "test"})
+r = s.on_reading({"co_ppm": 200, "source": "test"})
+assert r["level"] == "CRITICAL" and r["ppm"] == 200  # what the ESP32 screen shows
 inc = s.S["incident"]
 assert inc and s.buzzer_on()
 aid = s.t_request_civil_defense_approval("test", inc=inc)["approval_id"]
@@ -53,6 +52,6 @@ s.S["level"] = 0
 assert s.t_close_incident("ok", inc=inc)["closed"] == inc and s.S["incident"] is None
 
 # replay interpolation and judge-input parsing
-assert replay.at([(0, 0, 20), (10, 100, 30)], 5) == (50.0, 25.0)
-assert replay.parse_custom("0:10,30:80:25") == [(0, 10, 22.0), (30, 80, 25.0)]
+assert replay.at([(0, 0), (10, 100)], 5) == 50.0
+assert replay.parse_custom("30:80,0:10") == [(0, 10), (30, 80)]
 print("all checks passed")

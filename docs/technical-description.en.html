@@ -42,9 +42,9 @@
   <text x="84" y="44" text-anchor="middle" class="t1" fill="#0F1733">Living room</text>
   <g class="t2" text-anchor="middle" fill="#1F2740">
     <rect x="20" y="56" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="71">MQ-7 carbon monoxide</text>
-    <rect x="20" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="98">DHT11 temp &amp; humidity</text>
+    <rect x="20" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="98">0.96" OLED screen</text>
     <rect x="20" y="110" width="128" height="22" rx="5" fill="#1C2750"/><text x="84" y="125" fill="#fff">ESP32 controller</text>
-    <text x="84" y="148" class="t3" fill="#5A6482">Power: 5 V adapter + module</text>
+    <text x="84" y="148" class="t3" fill="#5A6482">5 V adapter → expansion board</text>
     <rect x="20" y="184" width="128" height="24" rx="5" fill="#FFF3E8" stroke="#EF8A2B"/><text x="84" y="200">Buzzer + local alarm</text>
   </g>
   <line x1="150" y1="121" x2="232" y2="96" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -56,7 +56,7 @@
   <text x="300" y="48" text-anchor="middle" class="t1" fill="#fff">Saher's brain</text>
   <rect x="248" y="66" width="148" height="62" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
   <text x="322" y="90" text-anchor="middle" class="t2" fill="#fff" font-weight="700">Rules engine</text>
-  <text x="322" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">thresholds, rate of rise, fire check</text>
+  <text x="322" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">thresholds and rate of rise</text>
   <text x="322" y="121" text-anchor="middle" class="t3" fill="#AEB8D6">fixed: the LLM never changes them</text>
   <rect x="248" y="140" width="148" height="66" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
   <text x="322" y="160" text-anchor="middle" class="t2" fill="#fff" font-weight="700">Agent · Claude Haiku 5.5</text>
@@ -94,7 +94,7 @@
   <tr><td class="k">Claude API</td><td>HTTPS</td><td>Planning, choosing tools, writing Jordanian-Arabic messages and incident reports</td></tr>
   <tr><td class="k">ntfy.sh</td><td>HTTPS push</td><td>Alerts to the household's and the emergency contact's phones. The «I'm safe», «report» and «under control» buttons call straight back into Saher</td></tr>
   <tr><td class="k">Open-Meteo</td><td>HTTPS</td><td>Tonight's hourly forecast. A cold night (below 5 °C) means faster monitoring and a bedtime reminder</td></tr>
-  <tr><td class="k">ESP32 + buzzer</td><td>HTTP (LAN)</td><td>Real CO and temperature readings. The buzzer is the physical action inside the home</td></tr>
+  <tr><td class="k">ESP32 + buzzer</td><td>HTTP (LAN)</td><td>Real CO readings. The buzzer is the physical action inside the home</td></tr>
   <tr><td class="k">SQLite + <code>reports/</code></td><td>Local</td><td>Readings, events, approvals and incident reports (an audit trail)</td></tr>
 </table>
 <p class="note">There are no stub tools: every tool makes a network call, a physical action or a database write, and its real result goes back to the model.</p>
@@ -106,7 +106,7 @@
   <div><div class="bar" style="background:var(--green)"></div><div class="lv">NORMAL</div><div class="rng">below 35 ppm</div><div class="do">Silent monitoring and logging</div></div>
   <div><div class="bar" style="background:var(--amber)"></div><div class="lv">WARNING</div><div class="rng">35–70 ppm, or +15 in 10 min</div><div class="do">Message the family: ventilate, turn off the heater</div></div>
   <div><div class="bar" style="background:var(--ember)"></div><div class="lv">DANGER</div><div class="rng">70–150 ppm</div><div class="do">Buzzer sounds automatically; then the emergency contact if nobody answers</div></div>
-  <div><div class="bar" style="background:var(--red)"></div><div class="lv">CRITICAL</div><div class="rng">above 150, or +50 in 1 min, or +8 °C in 2 min with CO (fire)</div><div class="do">All of the above at once, and a request for human approval</div></div>
+  <div><div class="bar" style="background:var(--red)"></div><div class="lv">CRITICAL</div><div class="rng">above 150, or +50 in 1 min</div><div class="do">All of the above at once, and a request for human approval</div></div>
 </div>
 
 <div class="sec"><span class="sn">4</span><h2>Human approval point</h2></div>
@@ -118,15 +118,15 @@
   <div style="--c:var(--red)"><b>5 · Report and 911</b>Saved and sent with a 911 call button</div>
 </div>
 <ul>
-  <li><b>Where:</b> the <code>request_civil_defense_approval</code> tool. It is offered only at DANGER or CRITICAL, and the policy asks for it immediately at CRITICAL or fire. The person sees a summary written by the agent (readings and trend, hazard type, number of occupants) on the household's phone, on the emergency contact's phone and on the dashboard.</li>
+  <li><b>Where:</b> the <code>request_civil_defense_approval</code> tool. It is offered only at DANGER or CRITICAL, and the policy asks for it immediately at CRITICAL. The person sees a summary written by the agent (readings and trend, number of occupants) on the household's phone, on the emergency contact's phone and on the dashboard.</li>
   <li><b>Enforced in code, not only in the prompt:</b> <code>send_civil_defense_report</code> raises <code>PermissionError</code> unless a human chose «report» for that same approval ID, and <code>test_saher.py</code> checks this. A person makes the 911 call: Saher never contacts civil defense itself. The incident closes only after «I'm safe» and a return to NORMAL.</li>
 </ul>
 
 <div class="sec"><span class="sn">5</span><h2>What is done and what is not, honestly</h2></div>
 <div class="status">
   <div style="--c:var(--green)"><h3>✓ Done and working</h3><ul>
-    <li>ESP32 firmware (MQ-7, DHT11, buzzer) with a local alarm</li>
-    <li>Rules engine with rate of rise and fire detection</li>
+    <li>ESP32 firmware (MQ-7, OLED screen, buzzer) with a local alarm</li>
+    <li>Rules engine with rate of rise</li>
     <li>Incident agent with the full escalation, through report and close</li>
     <li>Night-plan agent based on the weather forecast</li>
     <li>ntfy alerts with buttons, and the approval gate</li>
@@ -134,14 +134,14 @@
     <li>Dashboard, test scenarios with custom input, automated checks</li>
   </ul></div>
   <div style="--c:var(--amber)"><h3>↻ Changed from Phase 1</h3><ul>
-    <li><b>MQ-2 dropped</b>: fire is inferred from a temperature rise with CO</li>
+    <li><b>MQ-2 and DHT22 dropped</b>: Saher now watches carbon monoxide only</li>
     <li><b>ntfy</b> instead of Telegram (free, no account, has buttons)</li>
     <li><b>HTTP</b> instead of MQTT (one less server; the reply carries the buzzer command)</li>
-    <li><b>DHT11</b> instead of DHT22 (one line switches it back)</li>
-    <li>Power: 5 V adapter through a breadboard power module</li>
+    <li>Power: 5 V adapter into an ESP32 expansion board</li>
   </ul><p class="note">The problem and the path are unchanged.</p></div>
   <div style="--c:var(--muted)"><h3>– Not done yet</h3><ul>
     <li>Exhaust-fan relay: the buzzer is the only physical action</li>
+    <li>Fire detection: needs a smoke or temperature sensor</li>
     <li>Morning night summary: reports are per incident</li>
     <li>60 synthetic nights and 10 homes: we use 6 scenarios and one home</li>
     <li>MQ-7 accuracy is approximate (single-point calibration, no heater cycling)</li>

@@ -42,9 +42,9 @@
   <text x="596" y="44" text-anchor="middle" class="t1" fill="#0F1733">غرفة المعيشة</text>
   <g class="t2" text-anchor="middle" fill="#1F2740">
     <rect x="532" y="56" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="596" y="71">أول أكسيد الكربون MQ-7</text>
-    <rect x="532" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="596" y="98">الحرارة والرطوبة DHT11</text>
+    <rect x="532" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="596" y="98">شاشة OLED ‏0.96 إنش</text>
     <rect x="532" y="110" width="128" height="22" rx="5" fill="#1C2750"/><text x="596" y="125" fill="#fff">متحكّم ESP32</text>
-    <text x="596" y="148" class="t3" fill="#5A6482">تغذية: محوّل 5V ← وحدة تغذية</text>
+    <text x="596" y="148" class="t3" fill="#5A6482">تغذية: محوّل 5V ← لوحة توسعة</text>
     <rect x="532" y="184" width="128" height="24" rx="5" fill="#FFF3E8" stroke="#EF8A2B"/><text x="596" y="200">صفّارة + إنذار محلي</text>
   </g>
   <line x1="530" y1="121" x2="448" y2="96" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -56,7 +56,7 @@
   <text x="380" y="48" text-anchor="middle" class="t1" fill="#fff">عقل ساهر</text>
   <rect x="284" y="66" width="148" height="62" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
   <text x="358" y="90" text-anchor="middle" class="t2" fill="#fff" font-weight="700">محرّك القواعد</text>
-  <text x="358" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">العتبات وسرعة الارتفاع وكشف الحريق</text>
+  <text x="358" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">العتبات وسرعة الارتفاع</text>
   <text x="358" y="121" text-anchor="middle" class="t3" fill="#AEB8D6">قرارات ثابتة لا يغيّرها النموذج</text>
   <rect x="284" y="140" width="148" height="66" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
   <text x="358" y="160" text-anchor="middle" class="t2" fill="#fff" font-weight="700">الوكيل · Claude Haiku 5.5</text>
@@ -94,7 +94,7 @@
   <tr><td class="k">Claude API</td><td>HTTPS</td><td>التخطيط واختيار الأدوات وصياغة الرسائل باللهجة الأردنية وكتابة تقارير الحوادث</td></tr>
   <tr><td class="k">ntfy.sh</td><td>HTTPS (إشعار)</td><td>تنبيهات لهاتف الأهل وجهة الطوارئ. أزرار «أنا بخير» و«بلّغ» و«تحت السيطرة» تتصل مباشرة بساهر</td></tr>
   <tr><td class="k">Open-Meteo</td><td>HTTPS</td><td>توقّعات الليلة بالساعة. الليلة الباردة (أقل من 5°م) تعني مراقبة أسرع وتذكيرًا قبل النوم</td></tr>
-  <tr><td class="k">ESP32 والصفّارة</td><td>HTTP محلي</td><td>قراءات حقيقية لأول أكسيد الكربون والحرارة. والصفّارة هي الإجراء المادي داخل البيت</td></tr>
+  <tr><td class="k">ESP32 والصفّارة</td><td>HTTP محلي</td><td>قراءات حقيقية لأول أكسيد الكربون. والصفّارة هي الإجراء المادي داخل البيت</td></tr>
   <tr><td class="k">SQLite و<code>reports/</code></td><td>محلي</td><td>القراءات والأحداث والموافقات وتقارير الحوادث (سجل قابل للتدقيق)</td></tr>
 </table>
 <p class="note">لا توجد أدوات وهمية: كل أداة تنفّذ اتصالًا شبكيًا أو إجراءً ماديًا أو كتابة في قاعدة البيانات، وتعود نتيجتها الفعلية إلى النموذج.</p>
@@ -106,7 +106,7 @@
   <div><div class="bar" style="background:var(--green)"></div><div class="lv">طبيعي</div><div class="rng">أقل من 35 ppm</div><div class="do">مراقبة صامتة وتسجيل</div></div>
   <div><div class="bar" style="background:var(--amber)"></div><div class="lv">تنبيه</div><div class="rng">35 إلى 70، أو +15 خلال 10 دقائق</div><div class="do">رسالة للأهل: تهوية وإطفاء الصوبة</div></div>
   <div><div class="bar" style="background:var(--ember)"></div><div class="lv">خطر</div><div class="rng">70 إلى 150 ppm</div><div class="do">صفّارة تلقائية، ثم جهة الطوارئ إن لم يرد أحد</div></div>
-  <div><div class="bar" style="background:var(--red)"></div><div class="lv">حرج</div><div class="rng">أكثر من 150، أو +50 خلال دقيقة، أو حرارة +8°م خلال دقيقتين مع CO (حريق)</div><div class="do">كل ما سبق فورًا، وطلب الموافقة البشرية</div></div>
+  <div><div class="bar" style="background:var(--red)"></div><div class="lv">حرج</div><div class="rng">أكثر من 150، أو +50 خلال دقيقة</div><div class="do">كل ما سبق فورًا، وطلب الموافقة البشرية</div></div>
 </div>
 
 <div class="sec"><span class="sn">4</span><h2>نقطة الموافقة البشرية</h2></div>
@@ -118,15 +118,15 @@
   <div style="--c:var(--red)"><b>5 · التقرير و911</b>يُحفظ ويُرسل مع زر اتصال 911</div>
 </div>
 <ul>
-  <li><b>موضعها:</b> أداة <code>request_civil_defense_approval</code>. لا تُعرض إلا عند «خطر» أو «حرج»، والسياسة تطلبها فورًا عند «حرج» أو حريق. ويرى الإنسان ملخّصًا يكتبه الوكيل (القراءات وتطوّرها، ونوع الخطر، وعدد الساكنين) على هاتف الأهل وهاتف جهة الطوارئ وعلى لوحة التحكّم.</li>
+  <li><b>موضعها:</b> أداة <code>request_civil_defense_approval</code>. لا تُعرض إلا عند «خطر» أو «حرج»، والسياسة تطلبها فورًا عند «حرج». ويرى الإنسان ملخّصًا يكتبه الوكيل (القراءات وتطوّرها، وعدد الساكنين) على هاتف الأهل وهاتف جهة الطوارئ وعلى لوحة التحكّم.</li>
   <li><b>منفّذة في الكود لا في التعليمات فقط:</b> أداة <code>send_civil_defense_report</code> ترفض العمل (<code>PermissionError</code>) ما لم يختر إنسان «بلّغ» لرقم الموافقة نفسه، ويتحقّق <code>test_saher.py</code> من ذلك. والاتصال بـ911 يجريه إنسان، فساهر لا يتصل بالدفاع المدني بنفسه. ولا تُغلق الحادثة إلا بعد «أنا بخير» وعودة القراءات إلى «طبيعي».</li>
 </ul>
 
 <div class="sec"><span class="sn">5</span><h2>ما أُنجز وما لم يُنجز، بصراحة</h2></div>
 <div class="status">
   <div style="--c:var(--green)"><h3>✓ أُنجز ويعمل</h3><ul>
-    <li>برنامج ESP32 (MQ-7 وDHT11 وصفّارة) مع إنذار محلي</li>
-    <li>محرّك القواعد مع سرعة الارتفاع وكشف الحريق</li>
+    <li>برنامج ESP32 (MQ-7 وشاشة OLED وصفّارة) مع إنذار محلي</li>
+    <li>محرّك القواعد مع سرعة الارتفاع</li>
     <li>وكيل الحادثة بالتصعيد الكامل حتى الإغلاق والتقرير</li>
     <li>وكيل خطة الليلة اعتمادًا على الطقس</li>
     <li>إشعارات ntfy بأزرار، وبوابة الموافقة</li>
@@ -134,14 +134,14 @@
     <li>لوحة تحكّم، وسيناريوهات اختبار ومدخل مخصّص، وفحوص آلية</li>
   </ul></div>
   <div style="--c:var(--amber)"><h3>↻ تغيّر عن المرحلة الأولى</h3><ul>
-    <li><b>أُلغي MQ-2</b>: الحريق يُستدلّ عليه من ارتفاع الحرارة مع CO</li>
+    <li><b>أُلغي MQ-2 وDHT22</b>: ساهر يراقب أول أكسيد الكربون فقط</li>
     <li><b>ntfy</b> بدل تيليجرام (مجاني، بلا حساب، يدعم الأزرار)</li>
     <li><b>HTTP</b> بدل MQTT (خادم أقل، والرد يحمل أمر الصفّارة)</li>
-    <li><b>DHT11</b> بدل DHT22 (سطر واحد يعيده)</li>
-    <li>التغذية: محوّل 5V عبر وحدة تغذية للوحة التجارب</li>
+    <li>التغذية: محوّل 5V إلى لوحة توسعة ESP32</li>
   </ul><p class="note">المشكلة والمسار لم يتغيّرا.</p></div>
   <div style="--c:var(--muted)"><h3>– لم يُنجز بعد</h3><ul>
     <li>مُرحّل مروحة الشفط، فالصفّارة هي الإجراء المادي الوحيد</li>
+    <li>كشف الحريق: يحتاج حسّاس دخان أو حرارة</li>
     <li>التقرير الليلي الصباحي، والتقارير حاليًا لكل حادثة</li>
     <li>60 ليلة مصطنعة و10 بيوت، وبدلها 6 سيناريوهات وبيت واحد</li>
     <li>دقة MQ-7 تقريبية (معايرة بنقطة واحدة دون تدوير المسخّن)</li>

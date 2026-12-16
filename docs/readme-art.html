@@ -53,9 +53,9 @@
   <text x="84" y="44" text-anchor="middle" class="t1" fill="#0F1733">Living room</text>
   <g class="t2" text-anchor="middle" fill="#1F2740">
     <rect x="20" y="56" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="71">MQ-7 carbon monoxide</text>
-    <rect x="20" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="98">DHT11 temp &amp; humidity</text>
+    <rect x="20" y="83" width="128" height="22" rx="5" fill="#fff" stroke="#C9D0DE"/><text x="84" y="98">0.96" OLED screen</text>
     <rect x="20" y="110" width="128" height="22" rx="5" fill="#1C2750"/><text x="84" y="125" fill="#fff">ESP32 controller</text>
-    <text x="84" y="148" class="t3" fill="#5A6482">Power: 5 V adapter + module</text>
+    <text x="84" y="148" class="t3" fill="#5A6482">5 V adapter → expansion board</text>
     <rect x="20" y="184" width="128" height="24" rx="5" fill="#FFF3E8" stroke="#EF8A2B"/><text x="84" y="200">Buzzer + local alarm</text>
   </g>
   <line x1="150" y1="121" x2="232" y2="96" stroke="#5A6482" stroke-width="1.6" marker-end="url(#ah)"/>
@@ -67,7 +67,7 @@
   <text x="300" y="48" text-anchor="middle" class="t1" fill="#fff">Saher's brain</text>
   <rect x="248" y="66" width="148" height="62" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
   <text x="322" y="90" text-anchor="middle" class="t2" fill="#fff" font-weight="700">Rules engine</text>
-  <text x="322" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">thresholds, rate of rise, fire check</text>
+  <text x="322" y="108" text-anchor="middle" class="t3" fill="#AEB8D6">thresholds and rate of rise</text>
   <text x="322" y="121" text-anchor="middle" class="t3" fill="#AEB8D6">fixed: the LLM never changes them</text>
   <rect x="248" y="140" width="148" height="66" rx="8" fill="#1C2750" stroke="#3B4A7A"/>
   <text x="322" y="160" text-anchor="middle" class="t2" fill="#fff" font-weight="700">Agent · Claude Haiku 5.5</text>
@@ -100,7 +100,7 @@
     <div><div class="bar" style="background:var(--green)"></div><div class="lv">NORMAL</div><div class="rng">below 35 ppm</div><div class="do">Silent monitoring and logging</div></div>
     <div><div class="bar" style="background:var(--amber)"></div><div class="lv">WARNING</div><div class="rng">35–70 ppm, or +15 in 10 min</div><div class="do">Message the family: ventilate, turn off the heater</div></div>
     <div><div class="bar" style="background:var(--ember)"></div><div class="lv">DANGER</div><div class="rng">70–150 ppm</div><div class="do">Buzzer sounds; then the emergency contact if nobody answers</div></div>
-    <div><div class="bar" style="background:var(--red)"></div><div class="lv">CRITICAL</div><div class="rng">above 150, or +50 in 1 min, or +8 °C in 2 min with CO (fire)</div><div class="do">All of the above at once, and a request for human approval</div></div>
+    <div><div class="bar" style="background:var(--red)"></div><div class="lv">CRITICAL</div><div class="rng">above 150, or +50 in 1 min</div><div class="do">All of the above at once, and a request for human approval</div></div>
   </div>
   <h3 style="margin-top:12px">What the agent does, step by step</h3>
   <div class="steps">

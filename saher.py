@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ساهر Saher: a night-time CO / heater-fire safety agent for one home.
+"""ساهر Saher: a night-time carbon-monoxide safety agent for one home.
 
 One process does everything:
   * HTTP server   ESP32 (or replay.py) POSTs readings to /reading; people use the dashboard at /
@@ -29,7 +29,7 @@ ESCALATE_AFTER = int(E("SAHER_ESCALATE_AFTER", "120"))  # s without "I'm safe" b
 LAT, LON = float(E("SAHER_LAT", "32.55")), float(E("SAHER_LON", "35.85"))  # default: Irbid
 # MQ-7 calibration knobs. Run `python saher.py calibrate` in clean air and put the printed R0 in .env
 MQ7_RL, MQ7_R0 = float(E("MQ7_RL", "10000")), float(E("MQ7_R0", "10000"))
-MQ7_DIVIDER = float(E("MQ7_DIVIDER", "1.5"))  # 10k/20k divider: sensor volts = pin volts * 1.5
+MQ7_VC = float(E("MQ7_VC", "3.3"))  # MQ-7 module supply: 3V3 pin, so AO can never exceed the ESP32's 3.3 V
 PROFILE = json.loads((HERE / "home.json").read_text(encoding="utf-8"))
 REPORTS = HERE / "reports"
 REPORTS.mkdir(exist_ok=True)
@@ -42,7 +42,7 @@ LEVELS_AR = ["طبيعي", "تنبيه", "خطر", "حرج"]
 DB = sqlite3.connect(E("SAHER_DB", str(HERE / "saher.db")), check_same_thread=False)
 LOCK = threading.RLock()
 DB.executescript("""
-CREATE TABLE IF NOT EXISTS readings(ts REAL, co_ppm REAL, co_raw REAL, temp REAL, hum REAL, source TEXT);
+CREATE TABLE IF NOT EXISTS readings(ts REAL, co_ppm REAL, co_raw REAL, source TEXT);
 CREATE TABLE IF NOT EXISTS events(ts REAL, incident INTEGER, kind TEXT, detail TEXT);
 CREATE TABLE IF NOT EXISTS incidents(id INTEGER PRIMARY KEY, started REAL, hazard TEXT, max_level INTEGER,
                                      acked INTEGER DEFAULT 0, status TEXT DEFAULT 'open', report TEXT);
@@ -65,7 +65,7 @@ def log(kind, detail, incident=None):
 
 
 # live state (guarded by LOCK)
-S = {"level": 0, "hazard": "co", "ppm": None, "temp": None, "hum": None, "source": None, "interval": 60,
+S = {"level": 0, "ppm": None, "source": None, "interval": 60,
      "last_ts": 0.0, "incident": None, "silenced": -1, "force_buzzer": False, "unmonitored": False}
 
 
@@ -74,23 +74,20 @@ def mq7_ppm(raw):
     """ESP32 12-bit ADC reading -> CO ppm using the MQ-7 datasheet curve.
     ponytail: constant 5 V heater (no 5 V/1.4 V cycling) and a single-point R0, so values are approximate;
     a certified CO sensor replaces this in a real product."""
-    v = min(max(raw / 4095 * 3.3 * MQ7_DIVIDER, 0.01), 4.99)
-    rs = MQ7_RL * (5.0 - v) / v
+    v = min(max(raw / 4095 * 3.3, 0.01), MQ7_VC - 0.01)
+    rs = MQ7_RL * (MQ7_VC - v) / v
     return round(99.042 * (rs / MQ7_R0) ** -1.518, 1)
 
 
-def level_of(ppm, rise_1m=0.0, rise_10m=0.0, temp_rise_2m=0.0):
+def level_of(ppm, rise_1m=0.0, rise_10m=0.0):
     """Thresholds from the Phase 1 proposal (UL 2034 alarm points with an earlier safety margin)."""
-    fire = temp_rise_2m >= 8 and ppm >= 35
-    if ppm > 150 or rise_1m >= 50 or fire:
-        lvl = 3
-    elif ppm >= 70:
-        lvl = 2
-    elif ppm >= 35 or rise_10m >= 15:
-        lvl = 1
-    else:
-        lvl = 0
-    return lvl, "fire" if fire else "co"
+    if ppm > 150 or rise_1m >= 50:
+        return 3
+    if ppm >= 70:
+        return 2
+    if ppm >= 35 or rise_10m >= 15:
+        return 1
+    return 0
 
 
 def value_ago(col, secs, now):
@@ -112,34 +109,30 @@ def on_reading(d):
         ppm = mq7_ppm(float(d["co_raw"]))
     else:
         raise ValueError("reading needs co_ppm or co_raw")
-    temp, hum = d.get("temp"), d.get("hum")
-    temp = float(temp) if temp is not None else None
-    q("INSERT INTO readings VALUES(?,?,?,?,?,?)", now, ppm, d.get("co_raw"), temp, hum, d.get("source", "esp32"))
+    q("INSERT INTO readings(ts, co_ppm, co_raw, source) VALUES(?,?,?,?)", now, ppm, d.get("co_raw"),
+      d.get("source", "esp32"))
 
-    ago = lambda col, s: value_ago(col, s, now)
-    p1, p10, t2 = ago("co_ppm", 60), ago("co_ppm", 600), ago("temp", 120)
-    lvl, hazard = level_of(ppm, ppm - p1 if p1 is not None else 0, ppm - p10 if p10 is not None else 0,
-                           temp - t2 if temp is not None and t2 is not None else 0)
+    p1, p10 = value_ago("co_ppm", 60, now), value_ago("co_ppm", 600, now)
+    lvl = level_of(ppm, ppm - p1 if p1 is not None else 0, ppm - p10 if p10 is not None else 0)
     with LOCK:
         if S["unmonitored"]:
             S["unmonitored"] = False
             log("sensor_back", "القراءات رجعت", S["incident"])
         prev, inc = S["level"], S["incident"]
-        S.update(level=lvl, hazard=hazard, ppm=ppm, temp=temp, hum=hum, source=d.get("source", "esp32"), last_ts=now)
+        S.update(level=lvl, ppm=ppm, source=d.get("source", "esp32"), last_ts=now)
         if lvl != prev:
-            log("level", f"{LEVELS[prev]} -> {LEVELS[lvl]} ({ppm} ppm, {hazard})", inc)
+            log("level", f"{LEVELS[prev]} -> {LEVELS[lvl]} ({ppm} ppm)", inc)
         if lvl >= 1 and inc is None:
-            start_incident(lvl, hazard)
+            start_incident(lvl)
         elif inc is not None:
-            q("UPDATE incidents SET max_level=MAX(max_level,?), hazard=CASE WHEN ?='fire' THEN 'fire' ELSE hazard END "
-              "WHERE id=?", lvl, hazard, inc)
-    return {"buzzer": buzzer_on(), "interval": S["interval"], "level": LEVELS[lvl]}
+            q("UPDATE incidents SET max_level=MAX(max_level,?) WHERE id=?", lvl, inc)
+    return {"buzzer": buzzer_on(), "interval": S["interval"], "level": LEVELS[lvl], "ppm": round(ppm, 1)}
 
 
-def start_incident(lvl, hazard):
-    inc = q("INSERT INTO incidents(started,hazard,max_level) VALUES(?,?,?) RETURNING id", time.time(), hazard, lvl)[0][0]
+def start_incident(lvl):
+    inc = q("INSERT INTO incidents(started,hazard,max_level) VALUES(?,'co',?) RETURNING id", time.time(), lvl)[0][0]
     S.update(incident=inc, silenced=-1, force_buzzer=False)
-    log("incident_open", f"#{inc} {LEVELS[lvl]} {hazard}", inc)
+    log("incident_open", f"#{inc} {LEVELS[lvl]}", inc)
     threading.Thread(target=incident_worker, args=(inc,), daemon=True).start()
 
 
@@ -213,16 +206,16 @@ def view_btn(label, url):
 
 
 def situation(inc=None):
-    rows = q("SELECT ts, co_ppm, temp FROM readings WHERE ts>=? ORDER BY ts", time.time() - 600)
+    rows = q("SELECT ts, co_ppm FROM readings WHERE ts>=? ORDER BY ts", time.time() - 600)
     trend, last = [], 0.0
-    for ts, p, t in rows:
+    for ts, p in rows:
         if ts - last >= 30:
-            trend.append(f"{datetime.fromtimestamp(ts):%H:%M:%S} {p}ppm {t}C")
+            trend.append(f"{datetime.fromtimestamp(ts):%H:%M:%S} {p}ppm")
             last = ts
     i = q("SELECT started, hazard, max_level, acked FROM incidents WHERE id=?", inc)[0] if inc else None
     with LOCK:
-        out = {"time": f"{datetime.now():%H:%M:%S}", "level": LEVELS[S["level"]], "hazard": S["hazard"],
-               "co_ppm": S["ppm"], "temp_c": S["temp"], "humidity": S["hum"], "data_source": S["source"],
+        out = {"time": f"{datetime.now():%H:%M:%S}", "level": LEVELS[S["level"]],
+               "co_ppm": S["ppm"], "data_source": S["source"],
                "buzzer_on": buzzer_on(), "sensor_online": not S["unmonitored"],
                "monitoring_interval_s": S["interval"]}
     if i:
@@ -362,11 +355,11 @@ NIGHT_TOOLS = ["get_situation", "get_weather_forecast", "set_monitoring_interval
 INCIDENT_TOOLS = ["get_situation", "send_message", "sound_buzzer", "request_civil_defense_approval",
                   "send_civil_defense_report", "wait", "close_incident"]
 
-SYSTEM = f"""You are Saher (ساهر), an AI agent that protects one home at night from carbon monoxide and heater fires.
+SYSTEM = f"""You are Saher (ساهر), an AI agent that protects one home at night from carbon monoxide from heaters.
 
 How the system works:
-- A fixed rules engine sets the danger level (NORMAL / WARNING / DANGER / CRITICAL) from the CO sensor and
-  temperature. You never change thresholds. At DANGER and above the buzzer sounds automatically.
+- A fixed rules engine sets the danger level (NORMAL / WARNING / DANGER / CRITICAL) from the CO sensor.
+  You never change thresholds. At DANGER and above the buzzer sounds automatically.
 - You plan, communicate, escalate and document by calling tools. Every tool call has a real effect.
 
 Escalation policy:
@@ -374,10 +367,9 @@ Escalation policy:
   {ESCALATE_AFTER} s, sound the buzzer.
 - DANGER or worse and no «I'm safe» within {ESCALATE_AFTER} s of the alert: message the emergency contact with the
   readings, the room and the number of occupants.
-- CRITICAL, or fire: request civil-defense approval immediately. Only after a human chose "report" may you call
+- CRITICAL: request civil-defense approval immediately. Only after a human chose "report" may you call
   send_civil_defense_report with a complete report (address, readings and their trend, occupants, start time).
-- Hazard "fire" changes the instructions: leave immediately, do NOT open windows in a burning room, call 911.
-  For CO: open windows, turn off the heater, leave the room.
+- What people should do: open windows, turn off the heater, leave the room.
 
 Hard limits: never contact civil defense without human approval; never give medical advice (only civil-defense
 safety instructions); never control the gas or the heater; never close an incident on your own judgement alone.
@@ -427,8 +419,8 @@ def run_agent(goal, tool_names, inc=None, done=lambda: True, max_turns=60):
 
 def incident_worker(inc):
     with LOCK:
-        lvl, hz = S["level"], S["hazard"]
-    goal = (f"Incident #{inc} just opened: level {LEVELS[lvl]}, hazard {hz}. Handle it from now until it is "
+        lvl = S["level"]
+    goal = (f"Incident #{inc} just opened: level {LEVELS[lvl]}. Handle it from now until it is "
             "resolved: protect the people in the home, escalate according to policy, and close the incident "
             "with a report once it is safe.")
     try:
@@ -463,12 +455,12 @@ def fallback_incident(inc):
                  f"{PROFILE['occupants']} ساكنين. الرجاء تفقّدهم فورًا.")
         if lvl >= 3 and aid is None:
             r = safe(t_request_civil_defense_approval, f"أول أكسيد الكربون وصل {s['co_ppm']} ppm "
-                     f"({'احتمال حريق' if s['hazard'] == 'fire' else 'خطر اختناق'}). نبلّغ الدفاع المدني؟")
+                     "(خطر اختناق). نبلّغ الدفاع المدني؟")
             aid = r and r["approval_id"]
         if aid and not reported and any(a["decision"] == "report" for a in s.get("approvals", [])):
             reported = True
             safe(t_send_civil_defense_report, aid, f"# تقرير حادثة #{inc}\n\nالعنوان: {PROFILE['address']}\n"
-                 f"الساكنين: {PROFILE['occupants']}\nالخطر: {s['hazard']}\nآخر القراءات:\n" +
+                 f"الساكنين: {PROFILE['occupants']}\nالخطر: أول أكسيد الكربون\nآخر القراءات:\n" +
                  "\n".join(f"- {x}" for x in s["last_10_min"]))
         if lvl == 0 and s["household_pressed_im_safe"]:
             safe(t_close_incident, f"# حادثة #{inc} (وضع احتياطي بدون نموذج لغوي)\n\n" +
@@ -496,7 +488,7 @@ def dash():
     pending = q("SELECT a.id, a.summary, a.created FROM approvals a JOIN incidents i ON i.id=a.incident "
                 "WHERE a.decision IS NULL AND i.status='open' ORDER BY a.id DESC")
     return {"state": situation(inc), "incident": inc,
-            "series": q("SELECT ts, co_ppm, temp FROM readings WHERE ts>=? ORDER BY ts", time.time() - 900),
+            "series": q("SELECT ts, co_ppm FROM readings WHERE ts>=? ORDER BY ts", time.time() - 900),
             "pending": [{"id": i, "summary": m, "created": c} for i, m, c in pending],
             "events": [{"ts": ts, "incident": i, "kind": k, "detail": d}
                        for ts, i, k, d in q("SELECT ts, incident, kind, detail FROM events ORDER BY ts DESC LIMIT 60")],
@@ -567,8 +559,8 @@ def calibrate():
     raws = [r[0] for r in q("SELECT co_raw FROM readings WHERE co_raw IS NOT NULL AND ts>=?", time.time() - 120)]
     if not raws:
         sys.exit("no raw readings in the last 2 minutes: run the server with the ESP32 in clean air first")
-    v = min(max(sum(raws) / len(raws) / 4095 * 3.3 * MQ7_DIVIDER, 0.01), 4.99)
-    print(f"{len(raws)} readings -> put this in .env:  MQ7_R0={MQ7_RL * (5.0 - v) / v / 27.5:.0f}")
+    v = min(max(sum(raws) / len(raws) / 4095 * 3.3, 0.01), MQ7_VC - 0.01)
+    print(f"{len(raws)} readings -> put this in .env:  MQ7_R0={MQ7_RL * (MQ7_VC - v) / v / 27.5:.0f}")
 
 
 if __name__ == "__main__":

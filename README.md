@@ -28,7 +28,7 @@ whether to send it.
 
 ## 2 · Danger levels and escalation
 
-<p align="center"><img src="docs/img/levels.png" alt="Four levels: NORMAL below 35 ppm, WARNING 35 to 70 ppm, DANGER 70 to 150 ppm, CRITICAL above 150 ppm or a fast rise or fire. Steps: alert the family, buzzer, emergency contact, a human decides, report and 911." width="100%"></p>
+<p align="center"><img src="docs/img/levels.png" alt="Four levels: NORMAL below 35 ppm, WARNING 35 to 70 ppm, DANGER 70 to 150 ppm, CRITICAL above 150 ppm or a fast rise. Steps: alert the family, buzzer, emergency contact, a human decides, report and 911." width="100%"></p>
 
 > [!IMPORTANT]
 > The approval gate is enforced **in code**, not only in the prompt: `send_civil_defense_report` refuses to run until a
@@ -37,8 +37,8 @@ whether to send it.
 ## 3 · Requirements
 - Python 3.10+ and an Anthropic API key (Claude Haiku 5.5)
 - The free **ntfy** app on a phone (Android / iOS), for the alerts and approval buttons
-- Hardware: ESP32 + MQ-7 (CO) + DHT11 + active buzzer, powered by a 5 V DC adapter through a breadboard power module
-  (wiring in `firmware/saher_esp32/saher_esp32.ino`). Without it, `replay.py` sends the same readings.
+- Hardware: ESP32 on a 30-pin expansion board + MQ-7 (CO) + 0.96" OLED + active buzzer, powered by a 5 V DC adapter
+  (wiring in [hardware/wiring.png](hardware/wiring.png) and at the top of `firmware/saher_esp32/saher_esp32.ino`). Without it, `replay.py` sends the same readings.
 
 ## 4 · Run in 4 steps
 ```bash
@@ -65,8 +65,7 @@ What you should see:
 6. Press «أنا بخير», then run `python replay.py recovery`: the agent closes the incident with a final report.
 
 **Other inputs:** `python replay.py --list` shows all scenarios. To try your own curve, run
-`python replay.py --custom "0:10,30:90,60:220"` (seconds:ppm[:tempC]). A temperature jump together with CO
-(`python replay.py fire`) switches the instructions to fire mode. Press «🌙 ابدأ خطة الليلة» on the dashboard to watch
+`python replay.py --custom "0:10,30:90,60:220"` (seconds:ppm). Press «🌙 ابدأ خطة الليلة» on the dashboard to watch
 the agent plan the night from the weather forecast. For a shorter demo, set `SAHER_ESCALATE_AFTER=30` in `.env`.
 
 ## 6 · Real sensor
@@ -74,8 +73,7 @@ Flash `firmware/saher_esp32/saher_esp32.ino` with the board set to "ESP32 Dev Mo
 `secrets.h` first). Wiring and power notes are at the top of the file.
 
 > [!WARNING]
-> Measure the breadboard 5 V rail before you connect the MQ-7. A 5 V adapter on a module's barrel jack often gives only
-> about 4 V, which is too low for the MQ-7 heater.
+> Power the MQ-7 from the **3V3** pin, never a V (5 V) pin: its AO wire goes straight to GPIO34, which takes 3.3 V at most.
 
 Let the MQ-7 warm up for 20 minutes in clean air, then run `python saher.py calibrate` and put the printed `MQ7_R0` in `.env`.
 
@@ -83,7 +81,7 @@ Let the MQ-7 warm up for 20 minutes in clean air, then run `python saher.py cali
 `python test_saher.py` checks the thresholds, the approval gate and the close rules.
 
 ## 8 · Data
-The main data is **live readings from our own sensor** (ESP32 + MQ-7 + DHT11), tagged `source=esp32`. Readings from
+The main data is **live readings from our own sensor** (ESP32 + MQ-7), tagged `source=esp32`. Readings from
 `replay.py` are a synthetic backup for when the sensor isn't connected, and are tagged `source=synthetic`. The home
 profile (`home.json`) is made up. No personal data is used. The full statement is in
 [docs/data-source.en.pdf](docs/data-source.en.pdf).

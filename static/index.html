@@ -41,7 +41,7 @@ body { margin: 0; color: var(--text); font: 400 15px/1.6 var(--body); min-height
 .now { max-width: 1120px; margin: 34px auto 0; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 32px; }
 .level-word { font: 800 clamp(64px, 13vw, 132px)/1.25 var(--display); color: var(--level); letter-spacing: -.01em; transition: color 1.2s ease; }
 .level-sub { font-size: 18px; color: var(--text); margin-top: 4px; max-width: 44ch; }
-.readings { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 26px; text-align: start; }
+.readings { display: grid; grid-template-columns: auto; gap: 4px 26px; text-align: start; }
 .readings dt { font-size: 13px; color: var(--muted); }
 .readings dd { margin: 0; font: 700 30px/1.1 var(--display); direction: ltr; text-align: right; }
 .readings dd small { font: 500 14px var(--body); color: var(--muted); margin-inline-start: 4px; }
@@ -110,7 +110,6 @@ details td, details th { border-bottom: 1px solid var(--rule); padding: 4px 8px;
 @media (max-width: 900px) {
   main { grid-template-columns: 1fr; }
   .now { grid-template-columns: 1fr; }
-  .readings { grid-template-columns: repeat(3, 1fr); }
   .readings .co dd { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -134,8 +133,6 @@ details td, details th { border-bottom: 1px solid var(--rule); padding: 4px 8px;
     </div>
     <dl class="readings">
       <div class="co"><dt>أول أكسيد الكربون</dt><dd id="co">–<small>ppm</small></dd></div>
-      <div><dt>الحرارة</dt><dd id="temp">–<small>°C</small></dd></div>
-      <div><dt>الرطوبة</dt><dd id="hum">–<small>%</small></dd></div>
     </dl>
   </div>
 </div>
@@ -182,7 +179,6 @@ const LEVEL = {
   DANGER:   { ar: "خطر",   color: "var(--danger)",   sub: "الصفارة شغالة. طفّوا الصوبة وافتحوا الشبابيك واطلعوا من الغرفة." },
   CRITICAL: { ar: "حرج",   color: "var(--critical)", sub: "اطلعوا من البيت هلأ. ساهر بيطلب قرار تبليغ الدفاع المدني." },
 };
-const FIRE_SUB = "احتمال حريق: اطلعوا فورًا، لا تفتحوا شبابيك الغرفة المشتعلة، واتصلوا 911.";
 const BANDS = [[0, 35, "--calm", "طبيعي"], [35, 70, "--caution", "تنبيه"], [70, 150, "--danger", "خطر"], [150, 1e9, "--critical", "حرج"]];
 const TOOL = {
   get_situation: "فحص الوضع", get_weather_forecast: "جاب توقّعات الطقس", set_monitoring_interval: "غيّر وتيرة القراءة",
@@ -214,10 +210,8 @@ function render() {
   document.documentElement.style.setProperty("--level", L.color);
   document.title = s.level === "NORMAL" ? "ساهر" : `ساهر: ${L.ar}`;
   $("level").textContent = L.ar;
-  $("levelSub").textContent = s.hazard === "fire" && s.level !== "NORMAL" ? FIRE_SUB : (s.buzzer_on && s.level === "WARNING" ? "الصفارة شغالة. " : "") + L.sub;
+  $("levelSub").textContent = (s.buzzer_on && s.level === "WARNING" ? "الصفارة شغالة. " : "") + L.sub;
   $("co").innerHTML = `${s.co_ppm ?? "–"}<small>ppm</small>`;
-  $("temp").innerHTML = `${s.temp_c ?? "–"}<small>°C</small>`;
-  $("hum").innerHTML = `${s.humidity ?? "–"}<small>%</small>`;
   const has = data.series.length > 0;
   $("sensor").className = "sensor" + (s.sensor_online && has ? "" : " off");
   $("sensor").querySelector("span").textContent = !has ? "ما في قراءات لسا"
@@ -317,14 +311,14 @@ function chart() {
     const r = box.getBoundingClientRect(), t = x0 + (ev.clientX - r.left - m.l) / (W - m.l - m.r) * 900;
     const p = pts.reduce((a, b) => Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a);
     cross.setAttribute("x1", X(p[0])); cross.setAttribute("x2", X(p[0])); cross.setAttribute("visibility", "visible");
-    tip.innerHTML = `<b>${p[1]}</b> ppm<br>${hhmm(p[0])}${p[2] != null ? `، ${p[2]}°C` : ""}`;
+    tip.innerHTML = `<b>${p[1]}</b> ppm<br>${hhmm(p[0])}`;
     tip.style.display = "block";
     tip.style.left = Math.min(X(p[0]) + 12, W - tip.offsetWidth - 4) + "px";
     tip.style.top = Math.max(Y(p[1]) - 50, 0) + 34 + "px";
   };
   box.querySelector("#hit").onpointerleave = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); };
-  $("table").innerHTML = "<tr><th>الوقت</th><th>CO ppm</th><th>°C</th></tr>" +
-    pts.slice(-20).reverse().map(p => `<tr><td>${hhmm(p[0])}</td><td>${p[1]}</td><td>${p[2] ?? "–"}</td></tr>`).join("");
+  $("table").innerHTML = "<tr><th>الوقت</th><th>CO ppm</th></tr>" +
+    pts.slice(-20).reverse().map(p => `<tr><td>${hhmm(p[0])}</td><td>${p[1]}</td></tr>`).join("");
 }
 
 async function refresh() {
