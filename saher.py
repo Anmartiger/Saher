@@ -7,7 +7,7 @@ One process does everything:
   * agent         Claude plans the night and handles each incident by calling real tools
 Run:  python saher.py          (see README.md)
 """
-import json, os, socket, sqlite3, sys, threading, time, urllib.request
+import html, json, os, re, socket, sqlite3, sys, threading, time, urllib.request
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -23,6 +23,7 @@ if (HERE / ".env").exists():
 E = os.environ.get
 PORT = int(E("SAHER_PORT", "8000"))
 MODEL = E("SAHER_MODEL", "claude-haiku-5-5")
+THINK = {"thinking": {"type": "disabled"}} if E("SAHER_THINKING") == "off" else {}  # faster on a local model
 NTFY = E("NTFY_SERVER", "https://ntfy.sh")
 TOPIC_HOME, TOPIC_CONTACT = E("NTFY_TOPIC_HOME", ""), E("NTFY_TOPIC_CONTACT", "")
 ESCALATE_AFTER = int(E("SAHER_ESCALATE_AFTER", "120"))  # s without "I'm safe" before the emergency contact is told
@@ -367,15 +368,22 @@ Escalation policy:
   {ESCALATE_AFTER} s, sound the buzzer.
 - DANGER or worse and no «I'm safe» within {ESCALATE_AFTER} s of the alert: message the emergency contact with the
   readings, the room and the number of occupants.
-- CRITICAL: request civil-defense approval immediately. Only after a human chose "report" may you call
-  send_civil_defense_report with a complete report (address, readings and their trend, occupants, start time).
+- CRITICAL: request civil-defense approval immediately, but not below CRITICAL: keep waiting and re-checking.
+  Only after a human chose "report" may you call send_civil_defense_report with a complete report (address, readings and their trend, occupants, start time).
 - What people should do: open windows, turn off the heater, leave the room.
 
 Hard limits: never contact civil defense without human approval; never give medical advice (only civil-defense
 safety instructions); never control the gas or the heater; never close an incident on your own judgement alone.
 
 Style: messages to people are short, in Jordanian Arabic dialect (e.g. «افتحوا الشبابيك وطفّوا الصوبة هلأ»),
-with the reading in numbers. Work in steps: check the situation, act, wait, re-check, until the job is done.
+with the reading in numbers. Arabic letters only, no other language. The gas is «أول أكسيد الكربون».
+- To the household: the reading, the room, and what to do now (heater off, windows open, get the vulnerable people out first).
+- To the emergency contact: nobody at home is answering, the reading, the room, how many people and who is vulnerable,
+  and ask them to go there now.
+- Approval summary: the reading and its trend, who is inside, what you already tried, then ask: «نبلّغ الدفاع المدني؟».
+- Reports: address, start time, the readings with their times, occupants, and every action taken, one per line.
+Work in steps: check the situation, act, wait, re-check, until the job is done.
+With every tool call, also write one short sentence in Jordanian Arabic saying why you are taking this step.
 All home data is synthetic test data."""
 
 
@@ -387,11 +395,13 @@ def run_agent(goal, tool_names, inc=None, done=lambda: True, max_turns=60):
     specs = [{"name": n, "description": TOOLS[n][0], "input_schema": TOOLS[n][1]} for n in tool_names]
     msgs = [{"role": "user", "content": goal}]
     for _ in range(max_turns):
-        r = client.messages.create(model=MODEL, max_tokens=4096, system=SYSTEM, tools=specs, messages=msgs)
+        if inc is None and S["incident"]:
+            return  # an incident has its own agent: the night planner steps aside
+        r = client.messages.create(model=MODEL, max_tokens=4096, system=SYSTEM, tools=specs, messages=msgs, **THINK)
         msgs.append({"role": "assistant", "content": r.content})
         for b in r.content:
-            if b.type == "text" and b.text.strip():
-                log("agent", b.text.strip(), inc)
+            if b.type == "text" and (say := b.text.replace("</think>", "").strip(" \n«»")):
+                log("agent", say, inc)
         if r.stop_reason == "tool_use":
             results = []
             for b in r.content:
@@ -471,7 +481,10 @@ def fallback_incident(inc):
 def night_plan():
     try:
         run_agent("Your goal: protect this home from heating hazards tonight. Make tonight's plan and carry it out "
-                  "(e.g. check the forecast, choose the monitoring rate, send a bedtime reminder if it's a cold night).",
+                  "(e.g. check the forecast, choose the monitoring rate, on a cold night send a bedtime "
+                  "reminder: heater off before sleeping, or a window slightly open). "
+                  "Take each step once. When the plan is in place, finish with one short sentence in Arabic: the rules "
+                  "engine keeps watching all night and calls you if CO rises.",
                   NIGHT_TOOLS)
     except Exception as e:
         log("agent_error", repr(e))
@@ -497,6 +510,11 @@ def dash():
 
 STATIC = HERE / "static"
 TYPES = {".html": "text/html; charset=utf-8", ".svg": "image/svg+xml", ".css": "text/css", ".js": "text/javascript"}
+
+
+REPORT_PAGE = """<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>تقرير ساهر</title>
+<style>body{background:#0F1733;color:#E9ECF7;font:19px/1.75 "IBM Plex Sans Arabic","Noto Sans Arabic",system-ui;margin:40px auto;max-width:820px;padding:0 24px;white-space:pre-line}
+h1{color:#F5E6C8;font-size:30px;margin:0}b{color:#EF8A2B}</style>{}</html>"""
 
 
 class H(BaseHTTPRequestHandler):
@@ -528,7 +546,9 @@ class H(BaseHTTPRequestHandler):
         if p.startswith("/reports/"):
             f = REPORTS / Path(p).name  # .name strips any ../
             if f.exists():
-                return self.send(200, f.read_bytes(), "text/plain; charset=utf-8")
+                md = html.escape(f.read_text(encoding="utf-8"))
+                md = re.sub(r"^#+ (.*)$", r"<h1>\1</h1>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", md), flags=re.M)
+                return self.send(200, REPORT_PAGE.replace("{}", md), TYPES[".html"])
         self.send(404, '{"error":"not found"}')
 
     def do_POST(self):

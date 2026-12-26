@@ -190,7 +190,7 @@ const $ = id => document.getElementById(id);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const hhmm = ts => new Date(ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let data = null, lastPending = null;
+let data = null, lastPending = null, lastReports = null;
 
 async function post(path, btn, done) {
   if (btn) btn.disabled = true;
@@ -226,9 +226,10 @@ function render() {
   }
   $("bSafe").hidden = !data.incident;
 
-  $("reports").innerHTML = data.reports.length
+  const rep = data.reports.length
     ? data.reports.map(r => `<a href="/reports/${encodeURIComponent(r)}" target="_blank">${r.includes("civil") ? "🚒 تقرير الدفاع المدني" : "📄 تقرير الحادثة"} #${esc(r.match(/\d+/)?.[0])}</a>`).join("")
     : `<p style="color:var(--muted);margin:0">لما تنتهي حادثة، تقريرها بيظهر هون.</p>`;
+  if (lastReports !== rep) $("reports").innerHTML = lastReports = rep;  // rebuilding every refresh would swallow a click
 
   $("thread").innerHTML = data.events.map(eventItem).join("");
   chart();
@@ -257,7 +258,7 @@ function eventItem(e) {
   } else {
     const map = {
       level: () => { const [a, b] = d.split(" (")[0].split(" -> "); cls = b === "NORMAL" ? "" : "k-alarm";
-                     return `المستوى صار <b>${LEVEL[b]?.ar ?? esc(b)}</b> (${esc(d.split("(")[1]?.split(",")[0])})`; },
+                     return `المستوى صار <b>${LEVEL[b]?.ar ?? esc(b)}</b> (${esc(d.match(/[\d.]+ ppm/)?.[0])})`; },
       incident_open: () => { cls = "k-alarm"; return `بدأت حادثة ${esc(d.split(" ")[0])}`; },
       incident_closed: () => "انسكّرت الحادثة وانكتب التقرير",
       approval_requested: () => "انتظار قرار إنسان",

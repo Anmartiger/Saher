@@ -68,6 +68,10 @@ What you should see:
 `python replay.py --custom "0:10,30:90,60:220"` (seconds:ppm). Press «🌙 ابدأ خطة الليلة» on the dashboard to watch
 the agent plan the night from the weather forecast. For a shorter demo, set `SAHER_ESCALATE_AFTER=30` in `.env`.
 
+**No API key or no internet?** Saher also runs on a local model through [Ollama](https://ollama.com): start it with
+`OLLAMA_CONTEXT_LENGTH=16384 ollama serve`, run `ollama pull qwen3:14b`, then use the four local-model lines in
+`.env.example`. Our demo video was recorded this way with a Qwen3 14B model. The rules, tools and approval gate are the same.
+
 ## 6 · Real sensor
 Flash `firmware/saher_esp32/saher_esp32.ino` with the board set to "ESP32 Dev Module" (copy `secrets.h.example` to
 `secrets.h` first). Wiring and power notes are at the top of the file.
